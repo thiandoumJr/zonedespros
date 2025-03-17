@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "663548562764",
+    "project_id": "zonedespros",
+    "storage_bucket": "zonedespros.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:663548562764:android:ccf2dcfdad10e57d2fd3e9",
+        "android_client_info": {
+          "package_name": "com.zonedespros"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCc2dNd9JVfvaxuw5esz6-5uPzGf09uFrU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
