@@ -76,10 +76,17 @@ const Navigation = () => {
                       
           console.log(resJson);
           setAppData(resJson);
-  
-          if (resJson && resJson.APP_VERSION_IN_STORE && resJson.APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE_LINK 
-            && resJson.APP_VERSION_IN_STORE.APPLE_STORE_LINK && resJson.APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE_LINK.trim() 
-            && resJson.APP_VERSION_IN_STORE.APPLE_STORE_LINK.trim()) {
+
+          //Existe-il une demande de mise à jour prioritaire?
+          if (resJson.APP_VERSION_IN_STORE &&
+            (((Platform.OS == 'android') && APP_VERSION_IN_STORE && resJson.APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE_LINK && APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE 
+            && resJson.APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE_LINK.trim() && APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE.trim() && (resJson.APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE_LINK.trim().toLowerCase() != APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE.trim().toLowerCase())))){
+            //Si Oui
+            setIsUpdateAppModalVisible(true);
+          } else if (resJson.APP_VERSION_IN_STORE &&
+            (((Platform.OS == 'ios') && APP_VERSION_IN_STORE && resJson.APP_VERSION_IN_STORE.APPLE_STORE_LINK && APP_VERSION_IN_STORE.APPLE_STORE 
+            && resJson.APP_VERSION_IN_STORE.APPLE_STORE_LINK.trim() && APP_VERSION_IN_STORE.APPLE_STORE.trim() && (resJson.APP_VERSION_IN_STORE.APPLE_STORE_LINK.trim().toLowerCase() != APP_VERSION_IN_STORE.APPLE_STORE.trim().toLowerCase())))){
+            //Si Oui
             setIsUpdateAppModalVisible(true);
           }
 

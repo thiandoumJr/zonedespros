@@ -10,7 +10,7 @@ import {
 import {Picker} from '@react-native-picker/picker';
 import NetInfo from "@react-native-community/netinfo";
 import {Ionicons} from '@expo/vector-icons';
-import { API_SERVER, appMainColor, gray, successStatus, linkPlayStore, linkAppStore, pays } from "../../../../assets/constants";
+import { API_SERVER, appMainColor, gray, successStatus, pays } from "../../../../assets/constants";
 import List from "../../../components/list/List";
 import Search from "../../../components/search/Search";
 import { AuthContext } from "../../../navigation/index";
@@ -18,7 +18,7 @@ import Caller from "../../../components/loading/caller";
 import Loading from "../../../components/loading/loading";
 
 const SearchScreen = ({ route, navigation }) => {
-  const {userData, setUserData, preferredBoutiques, setPreferredBoutiques} = useContext(AuthContext);
+  const {userData, setUserData, preferredBoutiques, setPreferredBoutiques, appData, setAppData} = useContext(AuthContext);
   const {searchText} = route.params;
   
   const [data, setData] = useState({});
@@ -86,17 +86,19 @@ const SearchScreen = ({ route, navigation }) => {
   const onShare = async () => {
     let message = "";
 
-    message += "Télécharges l'app ZoneDesPros. \n\nL'application des Couturiers Pros et Cordonniers Pros. \nApp bou Tailleurs Pros yi ak Oudés Pros yi.\n\n";
-    if (linkPlayStore) { 
-      message += "=> Play Store: "+ linkPlayStore + "\n\n";
+    message += "Télécharges l'app ZoneDesPros. \n\nL'application des Couturiers Pros et Cordonniers Pros. \nApp bou Tailleurs you makk yi ak Oudés you makk yi.\n\n";
+    if (appData && appData.APP_VERSION_IN_STORE 
+      && appData.APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE_LINK && appData.APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE_LINK.trim()) { 
+      message += "=> Play Store: "+ appData.APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE_LINK.trim() + "\n\n";
     }else{
-      message += "=> Play Store: Bientôt disponible!\n\n";
+      message += "=> Disponible sur Play Store!\n\n";
     }
 
-    if (linkAppStore) {
-      message += "=> App Store: "+ linkAppStore + "\n\n";
+    if (appData && appData.APP_VERSION_IN_STORE 
+      && appData.APP_VERSION_IN_STORE.APPLE_STORE_LINK && appData.APP_VERSION_IN_STORE.APPLE_STORE_LINK.trim()) {
+      message += "=> App Store: "+ appData.APP_VERSION_IN_STORE.APPLE_STORE_LINK.trim() + "\n\n";
     }else{
-      message += "=> App Store: Bientôt disponible!\n\n";
+      message += "=> Disponible sur App Store!\n\n";
     }
 
     try {

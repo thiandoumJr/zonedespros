@@ -3,8 +3,8 @@ import { Platform } from 'react-native'
 export const API_SERVER = "https://www.zonedespros.com" //"http://192.168.1.9:8000"
 //WARNING DO NOT TOUCH! CRITICAL DATA!
 export const APP_VERSION_IN_STORE = {
-  'APPLE_STORE': '13-05-2024', 
-  'GOOGLE_PLAY_STORE': '13-05-2024'
+  'APPLE_STORE': '24-03-2025', 
+  'GOOGLE_PLAY_STORE': '24-03-2025'
 }
 
 export const appMainColor = (Platform.OS == "ios") ? 'rgba(230, 155, 153, 1)' : 'rgba(248, 169, 164, 1)' //"#4DD4FF"
@@ -19,9 +19,6 @@ export const expoCamera = 1
 export const personalCamera = 2
 
 export const compressImageQuality = 0.7 //[0-1]
-
-export const linkPlayStore = "https://play.google.com/store/apps/details?id=ecolux.app";
-export const linkAppStore = "https://apps.apple.com/app/ecolux/id6496848453";
 
 export const pays = [{indicatif: '+221', nom: 'Sénégal', sigle: 'sn', tel: 9, image: require('./flags/221.png')}, 
                      {indicatif: '+223', nom: 'Mali', sigle: 'ml', tel: 8, image: require('./flags/223.png')},
