@@ -9,11 +9,11 @@ import {
   TouchableOpacity, Alert, Pressable
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { appMainColor, bookStates } from "../../../assets/constants";
+import { appMainColor } from "../../../assets/constants";
 
 
 // the filter
-const List = ({boutiques, navigation, previousPage, nextPage, requestPaginatedBooks, setIsloading}) => {
+const List = ({boutiques, navigation, page, setPage, size, requestPaginatedBoutiques, setIsloading}) => {
   
 
   const Item = ({ item }) => (
@@ -54,17 +54,28 @@ const List = ({boutiques, navigation, previousPage, nextPage, requestPaginatedBo
         renderItem={({item}) => <Item item={item} key={item.id}/>}
         keyExtractor={(item) =>  item.id}
       />
-      {(previousPage || nextPage) ? (
+
+
       <View style={styles.pagination}>
-        {previousPage ? (
-        <TouchableOpacity onPress={() => {setIsloading(true); requestPaginatedBooks(previousPage);}} style={styles.btnPagination}>
-          <Ionicons name='chevron-back-outline' color='gray' size={20}/><Text> Précedent</Text>
-        </TouchableOpacity> ) : <View></View>}
-        {nextPage ? (
-        <TouchableOpacity onPress={() => {setIsloading(true); requestPaginatedBooks(nextPage);}} style={styles.btnPagination}>
-          <Text>Suivant </Text><Ionicons name='chevron-forward-outline' color='gray' size={20}/>
-        </TouchableOpacity> ) : <View></View>}
-      </View> ) : ''} 
+          {page>0 ? 
+            <TouchableOpacity onPress={() => {
+                setIsloading(true);
+                requestPaginatedBoutiques({page: page -1, size: size});
+                setPage(page -1);
+              }} style={styles.btnPagination}>
+                  <Ionicons name='chevron-back-outline' color={appMainColor} size={20}/><Text style={{color: appMainColor}}> Précédent</Text>
+            </TouchableOpacity> : <View></View>}
+      
+      
+          {(boutiques && (boutiques.length == size)) ?
+            <TouchableOpacity onPress={() => {
+                setIsloading(true);
+                requestPaginatedBoutiques({page: page +1, size: size});
+                setPage(page +1);
+              }} style={styles.btnPagination}>
+                  <Text style={{color: appMainColor}}>Suivant </Text><Ionicons name='chevron-forward-outline' color={appMainColor} size={20}/>
+            </TouchableOpacity> : <View></View>}
+      </View>
     </SafeAreaView>
   );
 };
@@ -146,20 +157,21 @@ const styles = StyleSheet.create({
     marginRight: 20,
   },
   pagination: {
+    width: "100%",
     flexDirection: 'row',
     marginTop: 10,
     marginHorizontal: 5,
-    justifyContent: 'space-between'
+    paddingHorizontal: 10,
+    justifyContent: 'space-between',
   },
   btnPagination: {
     flexDirection: 'row',
     justifyContent: 'space-around',
     alignItems: 'center',
-    borderColor: 'gray',
     borderRadius: 10,
     borderWidth: 1,
-    color: 'gray',
-    backgroundColor: 'white',
+    color: appMainColor,
+    backgroundColor: 'black',
     paddingHorizontal: 10,
     paddingVertical: 5,
     marginBottom: 15,

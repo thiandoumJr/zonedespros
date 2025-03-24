@@ -8,11 +8,11 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { React, useEffect, useState, createContext, useRef } from "react";
-import { View, Text, Alert} from "react-native";
+import { View, Text, Alert, StyleSheet, Platform} from "react-native";
 import { getUserData, saveUser } from "./UserData";
 import SearchScreen from "../screens/recherches/home/SearchSreen";
 import BoutiqueShowroom from '../screens/recherches/home/BoutiqueShowroom';
-import { appMainColor } from '../../assets/constants';
+import { API_SERVER, appMainColor } from '../../assets/constants';
 
 
 const MyTheme = {
@@ -48,13 +48,14 @@ const BoutiqueStack = ({navigation}) => {
 
 const Navigation = () => {
   
-  const [appVersion, setAppVersion] = useState(null);
+  const [appData, setAppData] = useState(null);
   const [userData, setUserData] = useState({user: null, token: null});
   
   const updateUserData = (newState) => {
     setUserData(newState);
   };
 
+  const [isUpdateAppModalVisible, setIsUpdateAppModalVisible] = useState(false);
 
   const [preferredBoutiques, setPreferredBoutiques] = useState([]);
 
@@ -62,47 +63,47 @@ const Navigation = () => {
   const [isLoading2, setIsLoading2] = useState(false);
   const [toLoad, setToLoad] = useState();
 
-  const redirectToStore = (platform) => {
-    fetch(API_SERVER + '/api/storesLink/' 
-    , { 
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json"
-      }
+  const requestAppData = () => {
+    fetch(API_SERVER + "/api/public/app-data", {
+        headers: {
+            "Content-Type": "application/json"
+        }
     })
     .then((response) => {
       if(response.status == 200){
         response.json()
-        .then((resp) => {   
+        .then((resJson) => {   
                       
-            if ((platform == "android") && resp && resp.playStoreLink){
-              Linking.openURL(resp.playStoreLink);
-            }
-            else if ((platform == "ios") && resp && resp.appStoreLink){
-              Linking.openURL(resp.appStoreLink);
-            }
-            else{
-              Alert.alert('Infos', "Veuillez aller mettre à jour votre app sur store!", [{text: 'Ok', onPress: () => {}}]);
-            }
+          console.log(resJson);
+          setAppData(resJson);
+  
+          if (resJson && resJson.APP_VERSION_IN_STORE && resJson.APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE_LINK 
+            && resJson.APP_VERSION_IN_STORE.APPLE_STORE_LINK && resJson.APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE_LINK.trim() 
+            && resJson.APP_VERSION_IN_STORE.APPLE_STORE_LINK.trim()) {
+            setIsUpdateAppModalVisible(true);
+          }
+
         }).catch((error) => {
-            //console.log(error);
-            Alert.alert('Echec', "Oups, requête non traitée!", [{text: 'Ok', onPress: () => {}}]);
+            console.log(error);
         })
       }else{
-        Alert.alert('Echec', "Oups, requête non traitée!", [{text: 'Ok', onPress: () => {}}]);
+        console.log(error);      
       }
-    })
-    .catch((error) => {
-      Alert.alert('Echec', "Oups, requête non traitée!", [{text: 'Ok', onPress: () => {}}]);          
-    })
-    .finally(()  => {
-      setIsLoading2(false);
-      setToLoad("");
+    }
+    )
+    .catch((err) => {
+        console.log(err);
     });
   }
 
 
 
+
+
+
+  useEffect(() => {
+    requestAppData();
+  }, []);
 
 
   useEffect(() => {
@@ -129,7 +130,7 @@ const Navigation = () => {
 
 
   return (
-    <AuthContext.Provider value={{userData, setUserData, updateUserData, preferredBoutiques, setPreferredBoutiques, appVersion, setAppVersion}}>
+    <AuthContext.Provider value={{userData, setUserData, updateUserData, preferredBoutiques, setPreferredBoutiques, appData, setAppData}}>
           <NavigationContainer theme={MyTheme}>
             {(userData)?
             (
@@ -175,9 +176,81 @@ const Navigation = () => {
               </View>
             )
           }
+
+
+
+          {isUpdateAppModalVisible &&
+              
+              <View style={{position: "absolute", flex:1, elevation: 1000, zIndex: 1000, backgroundColor: "rgba(0,0,0,0.3)"}}>
+                <Modal 
+                  visible={isUpdateAppModalVisible} 
+                  onRequestClose = {() => {
+                    if(appData && appData.APP_VERSION_IN_STORE && appData.APP_VERSION_IN_STORE.FORCE_UPDATE){
+                      ;//no action
+                    }else{
+                      setIsUpdateAppModalVisible(false);
+                    }
+                  }}
+                  animationType="slide"
+                  transparent={true}
+                >
+                <View style={{...styles.centeredView, backgroundColor: "rgba(0,0,0,0.3)"}}>
+                  <View style={styles.container}>
+      
+                    <View style={{flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: 5}}>
+                      <View style={{flexDirection: "row", alignItems: "center"}}>
+                        {(Platform.OS == 'android') && <Ionicons name='logo-google-playstore' color='green' size={30} />}
+                        {(Platform.OS == 'ios') && <Ionicons name='logo-apple-appstore' color='green' size={30} />}
+                        <Text style={{fontSize:20, fontWeight: "bold",}}>
+                          {" Une nouvelle mise à jour"}
+                        </Text>
+                      </View>
+                      
+                      <TouchableOpacity onPress={() => {
+                        if(appData && appData.APP_VERSION_IN_STORE && appData.APP_VERSION_IN_STORE.FORCE_UPDATE){
+                          ;//no action
+                        }else{
+                          setIsUpdateAppModalVisible(false);
+                        }
+                        
+                      }} style={{justifyContent: "center", alignItems: "center", padding: 10}}>
+                          <Ionicons name='close-outline' color='red' size={40} />
+                      </TouchableOpacity>
+                    </View>
+                  
+                    <Text style={{marginTop:10, fontSize:18}}>
+                      Une nouvelle version de ZoneDesPros est disponible. Lances la mise à jour!
+                    </Text>
+                    <View style={{flexDirection: "row", justifyContent: "center"}}>
+                      <TouchableOpacity
+                          onPress={() => {
+                            console.log('Good boy!');
+                            setIsUpdateAppModalVisible(false);
+
+                            if ((Platform.OS == "android") && appData && appData.APP_VERSION_IN_STORE 
+                            && appData.APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE_LINK && appData.APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE_LINK.trim()) {
+                              Linking.openURL(appData.APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE_LINK.trim());
+                            } else if ((Platform.OS == "ios") && appData && appData.APP_VERSION_IN_STORE 
+                            && appData.APP_VERSION_IN_STORE.APPLE_STORE_LINK && appData.APP_VERSION_IN_STORE.APPLE_STORE_LINK.trim()) {
+                              Linking.openURL(appData.APP_VERSION_IN_STORE.APPLE_STORE_LINK.trim());
+                            }
+
+                          }}
+                          style={{...styles.btn, backgroundColor: appMainColor}}
+                      >
+                        <Text style={styles.btnText}>
+                          Télécharger
+                        </Text>
+                      </TouchableOpacity>
+                    </View>
+                  </View>
+                </View>
+                </Modal>
+              </View>
+          }
         
 
-            {isLoading2 && toLoad}
+          {isLoading2 && toLoad}
 
           </NavigationContainer>
     </AuthContext.Provider>
@@ -188,3 +261,35 @@ const Navigation = () => {
 
 export default Navigation;
 
+
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: 'column',
+    backgroundColor: 'white',
+    width: '94%',
+    borderRadius: 10,
+    marginHorizontal: '3%',
+    paddingHorizontal: '2%',
+    borderWidth: 1,
+  },
+  btn:{
+    height: 40,
+    borderRadius: 10,
+    borderColor: 'black',
+    borderWidth: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 40,
+    marginBottom: 20,
+    paddingHorizontal: 5
+  },
+   btnText:{
+    fontSize: 18,
+    color: 'black'
+  },
+  centeredView: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  }
+});

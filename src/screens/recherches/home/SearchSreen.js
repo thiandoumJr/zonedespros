@@ -22,18 +22,11 @@ const SearchScreen = ({ route, navigation }) => {
   const {searchText} = route.params;
   
   const [data, setData] = useState({});
-  const [previousPage, setPreviousPage] = useState("");
-  const [nextPage, setNextPage] = useState("");
+  const [page, setPage] = useState(0);
+  const [size, setsize] = useState(7);
   const [search, setSearch] = useState((searchText && searchText.trim()) || "");
   const [activePays, setActivePays] = useState(userData && userData.pays);
-  const [tag, setTag] = useState("");
-  const [tagFiltering, setTagFiltering] = useState(
-    {
-      tags: [],
-      level: "",
-      niveaux: []
-    }
-  );
+
   const [isInternetReachable, setIsInternetReachable] = useState(true);
   const [unavailableService, setUnavailableService] = useState(false);
   const [isLoading, setIsloading] = useState(false);
@@ -45,10 +38,6 @@ const SearchScreen = ({ route, navigation }) => {
   const [isAtelierModalVisible, setIsAtelierModalVisible] = useState(false);
   const [isPaysModalVisible, setIsPaysModalVisible] = useState(false);
   const [paysToRender, setPaysToRender] = useState([]);
-
-  const levels = {
-    firstLevelNiveaux: 1
-  };
 
 
   const [form1, setForm1] = useState({
@@ -83,11 +72,9 @@ const SearchScreen = ({ route, navigation }) => {
 
 
   useEffect(() => {
-
         setIsLoadingTag(true);
         setIsloading(true);
         setToLoad(<Caller callback={() => customizedSearch()}/>); 
-
   }, []);
 
   useEffect(() => {
@@ -132,33 +119,29 @@ const SearchScreen = ({ route, navigation }) => {
     if (endpoint) {
       tagSearch(endpoint);
     }else{
-      onSearch();
+      onSearch({page: page, size: size});
     }
 
-    /*if(tagFiltering.level != levels.levelNiveaux){
-      requestNiveaux();
-    }*/
   }
 
 
-  const onSearch = async () => {
+  const onSearch = async ({page = -1, size = 7}) => {
     var myHeaders = new Headers();
     myHeaders.append("Content-Type", "application/json");
-
-    fetch(API_SERVER + "/api/public/boutiques/search?textSearch=" + search + "&actif=True" /*+ "&pays=" + activePays.indicatif*/, {
+    
+    //https://www.zonedespros.com/api/public/boutiques/search?textSearch=&page=0&size=7
+    fetch(API_SERVER + "/api/public/boutiques/search?textSearch=" + search + "&actif=True" + '&page=' + page + '&size=' + size /*+ "&pays=" + activePays.indicatif*/, {
       headers: myHeaders,
     })
       .then((res) => res.json())
       .then((resJson) => {
         console.log(resJson); 
         setData(resJson);
-        setNextPage(resJson.next);
-        setPreviousPage(resJson.previous);
         setUnavailableService(false);
 
       })
       .catch((error) => {
-        console.log(error); setData({}); setNextPage(""); setPreviousPage("");
+        console.log(error); setData({});
 
         NetInfo.fetch().then(state => {
           /*console.log("Connection type", state.type);
@@ -175,23 +158,6 @@ const SearchScreen = ({ route, navigation }) => {
       .finally(() => {setIsloading(false); setToLoad("");});
   };
 
-  const requestPaginatedBooks = async (link) => {
-    var myHeaders = new Headers();
-    myHeaders.append("Content-Type", "application/json");
-
-    fetch(link, {
-      headers: myHeaders,
-    })
-      .then((res) => res.json())
-      .then((resJson) => {
-        //console.log(resJson.results);
-        setData(resJson);
-        setNextPage(resJson.next);
-        setPreviousPage(resJson.previous);
-      })
-      .catch((error) => {console.log(error); setData({}); setNextPage(""); setPreviousPage("");})
-      .finally(() => {setIsloading(false); setToLoad("");});
-  };
 
   const tagSearch = async (endpoint) => {
     var myHeaders = new Headers();
@@ -204,14 +170,12 @@ const SearchScreen = ({ route, navigation }) => {
       .then((resJson) => {
         //console.log(resJson.results);
         setData(resJson.results);
-        setNextPage(resJson.next);
-        setPreviousPage(resJson.previous);
         setSearch("");
         setUnavailableService(false);
         
       })
       .catch((error) => {
-        console.log(error); setData({}); setNextPage(""); setPreviousPage(""); 
+        console.log(error); setData({});
         
         NetInfo.fetch().then(state => {
           /*console.log("Connection type", state.type);
@@ -228,69 +192,8 @@ const SearchScreen = ({ route, navigation }) => {
       .finally(() => {setIsloading(false); setToLoad("");});
   };
 
-  const requestNiveaux = async (niveau) => {
-    var myHeaders = new Headers();
-    myHeaders.append("Content-Type", "application/json");
-    myHeaders.append("Authorization", "Token " + userData.token);
-    fetch(API_SERVER + "/api/public/boutiques/niveaux/" /*+ "?pays=" + activePays.id*/ + "&niveau="+(niveau && niveau.id), {
-      headers: myHeaders,
-    })
-      .then((res) => res.json())
-      .then((resJson) => {
-        console.log(resJson);
-        if(resJson && (resJson.length > 0)){
-          renderTagsWithNiveaux(resJson);
-        }else if(niveau) {
-          renderTagsWithNiveaux([niveau]);
-        }
-      })
-      .catch((error) => console.log(error))
-      .finally(() => setIsLoadingTag(false));
-
-  };
 
   
-  const renderTagsWithNiveaux = (niveaux) => {
-    let toRender = [];
-    if(niveaux && (niveaux.length > 0)) {
-      toRender = niveaux.map((item) => 
-      (
-        <TouchableOpacity key={"niveau-"+item.id}
-                          style={styles.buttonTagFilter}
-                          onPress={() => {
-                            setIsLoadingTag(true); 
-                            setTag(item.nom); 
-                            setIsloading(true); 
-                            setToLoad(<Caller callback={() => {
-                              tagSearch("/api/boutiques?niveaux=["+item.id+"]");
-                              requestNiveaux(item);
-
-                            }}/>);
-                          }}
-        >
-            <Text style={styles.textTagFilter}>{item.nom}</Text>
-        </TouchableOpacity>
-      ));
-
-      if((niveaux[0].niveau_parent) || (niveaux.length == 1)){
-        toRender.push(<TouchableOpacity key={"niveau-reinit"}
-                                    style={styles.buttonTagFilter}
-                                    onPress={() => {
-                                      setIsLoadingTag(true); 
-                                      setTag("Tout"); 
-                                      setIsloading(true); 
-                                      setToLoad(<Caller callback={() => {
-                                        customizedSearch();
-                                      }}/>);
-                                    }}
-                    >
-              <Ionicons name="refresh-outline" color={"black"} size={25}/>
-        </TouchableOpacity>);
-      }
-
-      setTagFiltering((t) => ({...t, tags: toRender, niveaux: niveaux, ...((!niveaux[0].niveau_parent) ? {level: levels.firstLevelNiveaux} : {})}));
-    }
-  };
 
 
   const getPaysToRender = () => {
@@ -628,7 +531,7 @@ const SearchScreen = ({ route, navigation }) => {
 
         <Search onSearch={() => {
           setIsloading(true); 
-          onSearch();
+          onSearch({page: page, size: size});
           //resetting tag filters
           /*if(tagFiltering.level != levels.firstLevelNiveaux){
             requestNiveaux();
@@ -670,9 +573,10 @@ const SearchScreen = ({ route, navigation }) => {
           <List
             boutiques={data}
             navigation={navigation}
-            previousPage={previousPage}
-            nextPage={nextPage}
-            requestPaginatedBooks={requestPaginatedBooks}
+            size={size}
+            page={page}
+            setPage={setPage}
+            requestPaginatedBoutiques={onSearch}
             setIsloading={setIsloading}
           /> ) : ((!isInternetReachable) ? 
               <View style={{flexDirection: "column", justifyContent: "center", alignItems: "center", alignSelf: "center", marginVertical: 30, marginHorizontal: 5}}>

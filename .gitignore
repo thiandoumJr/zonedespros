@@ -28,6 +28,13 @@ yarn-error.*
 .DS_Store
 *.pem
 
+
+#services
+#google-services.json
+#abi-project-429417-ba6c01d83aa2.json
+#zonedespros-firebase-adminsdk-fbsvc-634b494263.json
+
+
 # local env files
 .env*.local
 

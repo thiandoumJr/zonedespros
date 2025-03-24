@@ -160,12 +160,14 @@ const BoutiqueShowroom = ({ route, navigation }) => {
               <View style={{ flex: 1, flexDirection: 'column', alignItems: 'flex-start', marginHorizontal: 10, marginVertical: 10 }}>
                 <Text style={{...styles.h5, textAlign: "left"}}>{item && item.categorie && item.categorie.nom} {"/"} {item.nom}</Text>
                 <Text style={styles.normalText}>
+                  <Text style={{...styles.normalText, fontWeight: "800"}}>
                     {item.prixSansAchatTissuTTC} {(boutique && boutique.structure && boutique.structure.pays && 
-                    boutique.structure.pays.monnaie && boutique.structure.pays.monnaie.symbole) || "Fcfa"} (sans tissu)
+                    boutique.structure.pays.monnaie && boutique.structure.pays.monnaie.symbole) || "Fcfa"}</Text> (sans tissu)
                 </Text>
                 <Text style={styles.normalText}>
+                  <Text style={{...styles.normalText, fontWeight: "800"}}>
                     {item.prixAvecAchatTissuTTC} {(boutique && boutique.structure && boutique.structure.pays && 
-                    boutique.structure.pays.monnaie && boutique.structure.pays.monnaie.symbole) || "Fcfa"} (avec tissu)
+                    boutique.structure.pays.monnaie && boutique.structure.pays.monnaie.symbole) || "Fcfa"}</Text> (avec tissu)
                 </Text>
               </View>
           </View>
@@ -323,7 +325,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-around',
     alignItems: 'center',
-    borderColor: 'gray',
     borderRadius: 10,
     borderWidth: 1,
     color: appMainColor,
