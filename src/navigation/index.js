@@ -12,7 +12,10 @@ import { View, Text, Alert, StyleSheet, Platform} from "react-native";
 import { getUserData, saveUser } from "./UserData";
 import SearchScreen from "../screens/recherches/home/SearchSreen";
 import BoutiqueShowroom from '../screens/recherches/home/BoutiqueShowroom';
-import { API_SERVER, appMainColor } from '../../assets/constants';
+import ContactScreen from '../screens/recherches/home/ContactScreen';
+import { API_SERVER, appMainColor, APP_VERSION_IN_STORE } from '../../assets/constants';
+import { loadContacts, initDb, loadSelectedProsFromDb, insertContactOnDb, deleteContactOnDb } from './DatabaseInteraction';
+import * as Contacts from 'expo-contacts';
 
 
 const MyTheme = {
@@ -31,6 +34,15 @@ const Drawer = createDrawerNavigator();
 export const AuthContext = createContext({});
 
 
+
+
+const ContactStack = ({navigation}) => {
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="contact-list" component={ContactScreen}/>
+    </Stack.Navigator>
+  );
+};
 
 
 const BoutiqueStack = ({navigation}) => {
@@ -55,6 +67,7 @@ const Navigation = () => {
     setUserData(newState);
   };
 
+
   const [isUpdateAppModalVisible, setIsUpdateAppModalVisible] = useState(false);
 
   const [preferredBoutiques, setPreferredBoutiques] = useState([]);
@@ -62,6 +75,21 @@ const Navigation = () => {
   const [isWhereToGoDetermined, setIsWhereToGoDetermined ] = useState(false);
   const [isLoading2, setIsLoading2] = useState(false);
   const [toLoad, setToLoad] = useState();
+
+  const [selectedPros, setSelectedPros] = useState([]);
+  const updateSelectedPros = (newState) => {
+    setSelectedPros(newState);
+  };
+
+  const [contacts, setContacts] = useState([]);
+  const updateContacts = (newState) => {
+    setContacts(newState);
+  };
+
+  const [filteredContacts, setFilteredContacts] = useState([]);
+  const updateFilteredContacts = (newState) => {
+    setFilteredContacts(newState);
+  };
 
   const requestAppData = () => {
     fetch(API_SERVER + "/api/public/app-data", {
@@ -104,11 +132,38 @@ const Navigation = () => {
   }
 
 
+  const loadingContactsConfiguration = () => {
+          (async () => {
+              const { status } = await Contacts.requestPermissionsAsync();
+              if (status === 'granted') {
+                  loadContacts().then((lc) => {
+                      //console.log(lc);
+  
+                      setContacts([...lc]);
+                      setFilteredContacts([...lc]);
+  
+                      initDb(); // Initialize database table
+                  
+                      setSelectedPros(loadSelectedProsFromDb()); // Load existing pros on startup
+                  })
+                  .catch((error) => Alert.alert('Contacts Inaccessibles', 'Donnes les permissions pour accéder à tes contacts et les afficher pour toi.'));
+  
+              } else {
+                  Alert.alert('Contacts Inaccessibles', 'Donnes les permissions pour accéder à tes contacts et les afficher pour toi.');
+              }
+  
+              //setIsLoading2(false);
+          })();
+    };
+
+
 
 
 
 
   useEffect(() => {
+    loadingContactsConfiguration();
+
     requestAppData();
   }, []);
 
@@ -137,12 +192,14 @@ const Navigation = () => {
 
 
   return (
-    <AuthContext.Provider value={{userData, setUserData, updateUserData, preferredBoutiques, setPreferredBoutiques, appData, setAppData}}>
+    <AuthContext.Provider value={{userData, setUserData, updateUserData, selectedPros, setSelectedPros, updateSelectedPros
+      , contacts, setContacts, updateContacts, filteredContacts, setFilteredContacts, updateFilteredContacts
+      , preferredBoutiques, setPreferredBoutiques, appData, setAppData}}>
           <NavigationContainer theme={MyTheme}>
             {(userData)?
             (
               <Tab.Navigator
-                initialRouteName="livre"
+                initialRouteName="boutique"
                 screenOptions={({ route }) => {
                     let obj = {
                       headerShown: false,
@@ -156,9 +213,9 @@ const Navigation = () => {
                         let iconName;
                         if (route.name == "boutique") {
                           iconName = focused ? "globe" : "globe-outline";
-                        } /*else if (route.name == "challenge") {
-                          iconName = focused ? "document-text" : "document-text-outline";
-                        } */
+                        } else if (route.name == "contact") {
+                          iconName = focused ? "list" : "list-outline";
+                        }
                         return (
                           <Ionicons
                             name={iconName}
@@ -173,6 +230,7 @@ const Navigation = () => {
                 }
               }>
                 <Tab.Screen name="boutique" component={BoutiqueStack} />
+                <Tab.Screen name="contact" component={ContactStack} />
               </Tab.Navigator>
               )
             :

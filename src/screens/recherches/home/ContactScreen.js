@@ -1,0 +1,303 @@
+import React, { useEffect, useState, useContext } from 'react';
+import { View, Text, FlatList, TouchableOpacity, StyleSheet, PermissionsAndroid, Platform, Alert, ActivityIndicator, TextInput, Image } from 'react-native';
+import { appMainColor, gray } from '../../../../assets/constants';
+import { Ionicons } from '@expo/vector-icons';
+import { AuthContext } from '../../../navigation';
+import { loadContacts, initDb, loadSelectedProsFromDb, insertContactOnDb, deleteContactOnDb } from '../../../navigation/DatabaseInteraction';
+import * as Contacts from 'expo-contacts';
+
+export const ContactSelectionScreen = () => {
+    const {selectedPros, setSelectedPros, updateSelectedPros, contacts, setContacts, updateContacts
+        , filteredContacts, setFilteredContacts, updateFilteredContacts} = useContext(AuthContext);
+
+    const [loading, setLoading] = useState(false);
+
+    const [isSearchInputVisible, setIsSearchInputVisible] = useState(false);
+    const [textInput, setTextInput] = useState("");
+
+
+    const performFilterList = (filterValue) => {
+        setContacts((cont) => {
+
+            setFilteredContacts((f) => {
+                let filtered = cont && cont.filter((c) => c && c.name && c.name.toLowerCase().includes(filterValue && filterValue.toLowerCase()));
+                //console.log(filtered);
+                return [...filtered];
+            
+            });
+
+            return [...cont];
+        });
+    };
+
+    const performFilterPros = (isPro) => {
+        setContacts((cont) => {
+
+            setFilteredContacts((f) => {
+                let filtered = cont && cont.filter((c) => c && c.id && selectedPros && (
+                    (isPro ? selectedPros.includes(c.id) : (!selectedPros.includes(c.id))) 
+                ));
+                //console.log(filtered);
+                return [...filtered];
+            
+            });
+
+            return [...cont];
+        });
+    };
+
+
+    const onChangeTextInput = (newValue) => {
+        setTextInput(newValue);
+        performFilterList(newValue);
+    };
+
+
+
+    const loadingContactsConfiguration = () => {
+        (async () => {
+            const { status } = await Contacts.requestPermissionsAsync();
+            if (status === 'granted') {
+                loadContacts().then((lc) => {
+                    console.log(lc);
+
+                    setContacts([...lc]);
+                    setFilteredContacts([...lc]);
+
+                    initDb(); // Initialize database table
+                
+                    setSelectedPros(loadSelectedProsFromDb()); // Load existing pros on startup
+                })
+                .catch((error) => Alert.alert('Contacts Inaccessibles', 'Donnes les permissions pour accéder à tes contacts et les afficher pour toi.'));
+
+            } else {
+                Alert.alert('Contacts Inaccessibles', 'Donnes les permissions pour accéder à tes contacts et les afficher pour toi.');
+            }
+
+            setLoading(false);
+        })();
+    };
+
+
+
+    
+
+
+
+    const toggleProSelection = (contact) => {
+        const contactId = contact.id;
+        const isSelected = selectedPros.includes(contactId);
+
+        if (isSelected) {
+            // Deselect: Remove from state and database
+            setSelectedPros(prev => prev.filter(id => id !== contactId));
+            deleteContactOnDb(contactId);
+            
+        } else {
+            // Select: Add to state and database
+            setSelectedPros(prev => [...prev, contactId]);
+            insertContactOnDb(contact);
+        }
+    };
+
+
+    const renderContactItem = ({ item }) => {
+        const isPro = selectedPros.includes(item.id);
+        const phoneNumber = item.phoneNumbers && item.phoneNumbers.length > 0
+            ? item.phoneNumbers[0].number
+            : 'Pas de numéro de téléphone';
+
+        return (
+            <TouchableOpacity
+                style={[
+                    styles.contactItem,
+                    isPro ? styles.selectedContactItem : null,
+                ]}
+                onPress={() => toggleProSelection(item)}
+            >
+                <View style={styles.contactInfo}>
+                    <Text style={styles.contactName}>{item.name}</Text>
+                    <Text style={styles.contactPhone}>{phoneNumber}</Text>
+                </View>
+                {isPro && (
+                    <View style={styles.proLabelContainer}>
+                        <Text style={styles.proLabel}>PRO</Text>
+                    </View>
+                )}
+            </TouchableOpacity>
+        );
+    };
+
+
+
+    if (loading) {
+        return (
+            <View style={{...styles.container, alignItems: "center", justifyContent: "center"}}>
+                <ActivityIndicator size={30} color={appMainColor}/>
+                <Text>Chargement contacts...</Text>
+            </View>
+        );
+    }
+
+    return (
+            <View style={styles.container}>
+                <View style={{backgroundColor: appMainColor, paddingTop: 30, paddingBottom: 20}}>
+                    <Text style={{...styles.header, textAlign: "left", paddingLeft: 20}}>Selectionnes tes contacts Pros:</Text>
+                    <Text style={{...styles.header4}}>tailleurs, ateliers, boutiquiers, horlogiers</Text>
+                </View>
+
+                {isSearchInputVisible &&
+                    <View style={{width: "100%", backgroundColor: "white"}}>
+                        <TextInput
+                            placeholder = {"écrire ici ..."}
+                            value = {textInput}
+                            onChangeText = {onChangeTextInput}
+                            style = {styles.inputText}
+                        />
+                    </View>
+                }
+
+                <FlatList
+                    data={(filteredContacts && (filteredContacts.length > 0) && filteredContacts)}
+                    keyExtractor={(item) => item.id}
+                    renderItem={renderContactItem}
+                    ListEmptyComponent={<Text style={styles.emptyList}>Pas de contacts trouvés.</Text>}
+                    ListFooterComponent={(filteredContacts && (filteredContacts.length > 0) ? 
+                            <View style={{height: 70, width: "100%", backgroundColor: "white"}}></View> : null)}
+                />
+
+                <View style = {{ width: "100%", height: 70 , position: 'absolute', bottom: 0
+                    , flexDirection: "row", justifyContent: "space-around", alignItems: "center" }}>
+                    <TouchableOpacity style = {styles.floatingButton} onPress = {() => {
+                        if(isSearchInputVisible) {
+                            setIsSearchInputVisible(false);
+                            setTextInput("");
+                            performFilterList("");
+                        }else{
+                            setIsSearchInputVisible(true);
+                        }
+                    }}>
+                        <Ionicons name = "search-outline" size = {30} color = {appMainColor} />
+                    </TouchableOpacity>
+
+                    <TouchableOpacity style = {styles.floatingButton} onPress = {() => performFilterPros(true)}>
+                        <Text style={{fontSize: 15, color: appMainColor, fontWeight: "500"}}>PRO</Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity style = {styles.floatingButton} onPress = {() => {}}>
+                        <Ionicons name = "shirt-outline" size = {30} color = {appMainColor} />
+                    </TouchableOpacity>
+
+                    <TouchableOpacity style = {styles.floatingButton} onPress = {() => {setLoading(true); loadingContactsConfiguration();}}>
+                        <Ionicons name = "reload-outline" size = {30} color = {appMainColor} />
+                    </TouchableOpacity>
+                </View>
+            </View>
+    );
+
+
+    // ... rest of your component
+}
+
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: 'white',
+    },
+    header: {
+        fontSize: 24,
+        fontWeight: 'bold',
+        textAlign: 'center',
+        color: '#333',
+    },
+    header2: {
+        fontSize: 20,
+        fontWeight: 'bold',
+        textAlign: 'center',
+        color: '#333',
+    },
+    header3: {
+        fontSize: 18,
+        fontWeight: 'bold',
+        textAlign: 'center',
+        color: '#333',
+    },
+    header4: {
+        fontSize: 15,
+        fontWeight: 'bold',
+        textAlign: 'center',
+        color: '#333',
+    },
+    contactItem: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        paddingVertical: 15,
+        paddingHorizontal: 20,
+        borderBottomWidth: 1,
+        borderBottomColor: '#eee',
+        backgroundColor: 'white',
+    },
+    selectedContactItem: {
+        backgroundColor: '#e6ffe6', // Light green background for selected items
+        borderColor: '#00cc00',
+        borderWidth: 1,
+    },
+    contactInfo: {
+        flex: 1,
+    },
+    contactName: {
+        fontSize: 18,
+        fontWeight: '500',
+        color: '#333',
+    },
+    contactPhone: {
+        fontSize: 14,
+        color: '#666',
+        marginTop: 4,
+    },
+    proLabelContainer: {
+        marginLeft: 10,
+        backgroundColor: '#00cc00', // Green background for PRO label
+        paddingHorizontal: 8,
+        paddingVertical: 4,
+        borderRadius: 5,
+    },
+    proLabel: {
+        color: '#fff',
+        fontWeight: 'bold',
+        fontSize: 12,
+    },
+    emptyList: {
+        textAlign: 'center',
+        marginTop: 50,
+        fontSize: 16,
+        color: '#777',
+    },
+    floatingButton: {
+         padding: 10, 
+         backgroundColor: "black", 
+         borderRadius: 100, 
+         width: 50, 
+         height: 50,
+         justifyContent: "center",
+         alignItems: "center" 
+    }, 
+    inputText: { 
+        width: "70%", 
+        height: 50,
+        backgroundColor: "white",
+        borderColor: appMainColor,
+        borderWidth: 2,
+        borderRadius: 6,
+        padding: 10,
+        marginVertical: 10,
+        alignSelf: "center",
+        fontSize: 18
+    }
+});
+
+
+
+export default ContactSelectionScreen;

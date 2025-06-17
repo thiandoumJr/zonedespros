@@ -2,7 +2,7 @@
   "expo": {
     "name": "ZoneDesPros",
     "slug": "ZoneDesPros",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -12,7 +12,8 @@
       "backgroundColor": "#F1F1FB"
     },
     "updates": {
-      "fallbackToCacheTimeout": 0
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/17299154-e6c9-4989-9697-9ab9cf2a30c4"
     },
     "assetBundlePatterns": [
       "**/*"
@@ -23,7 +24,7 @@
     },
     "android": {
       "package": "com.zonedespros",
-      "versionCode": 2,
+      "versionCode": 4,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#F1F1FB"
@@ -32,11 +33,17 @@
       "googleServicesFile": "./google-services.json"
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/icon.png"
     },
     "plugins": [
       "expo-font",
-      "expo-router"
+      "expo-router",
+      [
+        "expo-updates",
+        {
+          "username": "mohadoum"
+        }
+      ]
     ],
     "extra": {
       "router": {
@@ -46,6 +53,9 @@
         "projectId": "17299154-e6c9-4989-9697-9ab9cf2a30c4"
       }
     },
-    "owner": "mohadoum"
+    "owner": "mohadoum",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    }
   }
 }

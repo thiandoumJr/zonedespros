@@ -524,7 +524,7 @@ const SearchScreen = ({ route, navigation }) => {
     <View>
       <View style={{backgroundColor: appMainColor, width: "100%"}}>
         <View style={{flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginHorizontal: 10}}>
-          <Text style={styles.title}>ZoneDesPros</Text>
+          <Text style={styles.title}>Découvrir</Text>
           <TouchableOpacity 
               onPress={() => {}} style={{borderBottomWidth: 1, marginTop: 5, marginLeft: 5}}>
                 <Text style={styles.VAR}>{}</Text>
@@ -632,7 +632,7 @@ const SearchScreen = ({ route, navigation }) => {
               <View style={{...styles.centeredView, backgroundColor: "rgba(0,0,0,0.3)"}}>
                 <View style={styles.containerModal}>
                 <ScrollView>
-                    <View style={{flexDirection: "row", justifyContent: "space-between", alignItems: "center"}}>
+                    <View style={{flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: 10}}>
                         <Text style={{fontWeight: "bold", fontSize:20,}}>
                           {" Infos du propriétaire d'atelier"}
                         </Text>
@@ -686,7 +686,7 @@ const SearchScreen = ({ route, navigation }) => {
                             <Text style={{fontSize: 18}}>
                               {form1.pays && form1.pays.nom
                                 ? form1.pays.nom
-                                : "Où est basé l'atelier? ?"}
+                                : "Où est basé l'atelier ?"}
                             </Text>
                             <Ionicons name="caret-down-outline" size={25} color="black" />
                             </View>
