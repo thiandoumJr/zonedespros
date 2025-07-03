@@ -23,7 +23,7 @@ const Diapo = ({ celebrity, beforeCelebrityShow, afterCelebrityShow }) => {
         if(!rendered){
             constructDiapo();
         }else{
-            let index = 1;
+            let index = 0;
             const interval = setInterval(() => {
             console.log('width screen:');
             console.log(widthScreen.current);
@@ -170,7 +170,7 @@ const Diapo = ({ celebrity, beforeCelebrityShow, afterCelebrityShow }) => {
                 </View>
             );
         }
-        else {
+        else if(entryData) {
             toRender.push(
                 <View style={styles.pageContent}>
                     <Text style={styles.h3}>

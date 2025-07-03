@@ -1,6 +1,6 @@
 import { Platform } from 'react-native' 
 
-export const API_SERVER = "https://www.zonedespros.com" //"http://192.168.1.9:8000"
+export const API_SERVER = "http://www.zonedespros.com" //"http://192.168.1.9:8000"
 //WARNING DO NOT TOUCH! CRITICAL DATA!
 export const APP_VERSION_IN_STORE = {
   'APPLE_STORE': '24-03-2025', 
@@ -26,6 +26,14 @@ export const pays = [{indicatif: '+221', nom: 'Sénégal', sigle: 'sn', tel: 9, 
                     {indicatif: '+226', nom: 'Burkina faso', sigle: 'bf', tel: 8, image: require('./flags/226.png')},
                     {indicatif: '+228', nom: 'Togo', sigle: 'Tg', tel: 8, image: require('./flags/228.png')},
                     {indicatif: '+229', nom: 'Bénin', sigle: 'bn', tel: 8, image: require('./flags/229.png')}]
+
+export const globalImages = [{id: "couture-1", image: require("../assets/images/couture-1.jpeg")}
+  , {id: "couture-2", image: require('../assets/images/couture-2.jpeg')}
+  , {id: "chaussure-1", image: require('../assets/images/chaussure-1.jpg')}
+  , {id: "chaussure-2", image: require('../assets/images/chaussure-2.jpg')}
+  , {id: "montre-1", image: require('../assets/images/montre-1.jpg')}
+  , {id: "montre-2", image: require('../assets/images/montre-2.jpg')}
+]
 
 
 /*export const inspiringCelebrities = [ 

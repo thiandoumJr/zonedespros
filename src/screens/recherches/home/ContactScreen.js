@@ -6,9 +6,10 @@ import { AuthContext } from '../../../navigation';
 import { loadContacts, initDb, loadSelectedProsFromDb, insertContactOnDb, deleteContactOnDb } from '../../../navigation/DatabaseInteraction';
 import * as Contacts from 'expo-contacts';
 
-export const ContactSelectionScreen = () => {
+export const ContactSelectionScreen = ({route, navigation}) => {
     const {selectedPros, setSelectedPros, updateSelectedPros, contacts, setContacts, updateContacts
-        , filteredContacts, setFilteredContacts, updateFilteredContacts} = useContext(AuthContext);
+        , filteredContacts, setFilteredContacts, updateFilteredContacts
+        , hasSearchedProsOnZDP, setHasSearchedProsOnZDP, updateHasSearchedProsOnZDP} = useContext(AuthContext);
 
     const [loading, setLoading] = useState(false);
 
@@ -98,6 +99,7 @@ export const ContactSelectionScreen = () => {
             setSelectedPros(prev => [...prev, contactId]);
             insertContactOnDb(contact);
         }
+        setHasSearchedProsOnZDP(false);
     };
 
 
@@ -184,7 +186,7 @@ export const ContactSelectionScreen = () => {
                         <Text style={{fontSize: 15, color: appMainColor, fontWeight: "500"}}>PRO</Text>
                     </TouchableOpacity>
 
-                    <TouchableOpacity style = {styles.floatingButton} onPress = {() => {}}>
+                    <TouchableOpacity style = {styles.floatingButton} onPress = {() => navigation.navigate("my_pros_boutique")}>
                         <Ionicons name = "shirt-outline" size = {30} color = {appMainColor} />
                     </TouchableOpacity>
 

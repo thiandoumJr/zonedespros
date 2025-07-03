@@ -12,6 +12,7 @@ import { View, Text, Alert, StyleSheet, Platform} from "react-native";
 import { getUserData, saveUser } from "./UserData";
 import SearchScreen from "../screens/recherches/home/SearchSreen";
 import BoutiqueShowroom from '../screens/recherches/home/BoutiqueShowroom';
+import MyProScreen from '../screens/recherches/home/MyProScreen';
 import ContactScreen from '../screens/recherches/home/ContactScreen';
 import { API_SERVER, appMainColor, APP_VERSION_IN_STORE } from '../../assets/constants';
 import { loadContacts, initDb, loadSelectedProsFromDb, insertContactOnDb, deleteContactOnDb } from './DatabaseInteraction';
@@ -39,7 +40,7 @@ export const AuthContext = createContext({});
 const ContactStack = ({navigation}) => {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="contact-list" component={ContactScreen}/>
+      <Stack.Screen name="contact_list" component={ContactScreen}/>
     </Stack.Navigator>
   );
 };
@@ -50,6 +51,16 @@ const BoutiqueStack = ({navigation}) => {
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="rechercher" component={SearchScreen} initialParams={{searchText: ""}}/>
       <Stack.Screen name="boutique_showroom" component={BoutiqueShowroom}/>
+    </Stack.Navigator>
+  );
+};
+
+
+
+const MyProsBoutiqueStack = ({navigation}) => {
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="mpb_main_screen" component={MyProScreen}/>
     </Stack.Navigator>
   );
 };
@@ -89,6 +100,12 @@ const Navigation = () => {
   const [filteredContacts, setFilteredContacts] = useState([]);
   const updateFilteredContacts = (newState) => {
     setFilteredContacts(newState);
+  };
+
+
+  const [hasSearchedProsOnZDP, setHasSearchedProsOnZDP] = useState(false);
+  const updateHasSearchedProsOnZDP = (newState) => {
+    setHasSearchedProsOnZDP(newState);
   };
 
   const requestAppData = () => {
@@ -194,12 +211,13 @@ const Navigation = () => {
   return (
     <AuthContext.Provider value={{userData, setUserData, updateUserData, selectedPros, setSelectedPros, updateSelectedPros
       , contacts, setContacts, updateContacts, filteredContacts, setFilteredContacts, updateFilteredContacts
+      , hasSearchedProsOnZDP, setHasSearchedProsOnZDP, updateHasSearchedProsOnZDP
       , preferredBoutiques, setPreferredBoutiques, appData, setAppData}}>
           <NavigationContainer theme={MyTheme}>
             {(userData)?
             (
               <Tab.Navigator
-                initialRouteName="boutique"
+                initialRouteName="my_pros_boutique"
                 screenOptions={({ route }) => {
                     let obj = {
                       headerShown: false,
@@ -213,6 +231,8 @@ const Navigation = () => {
                         let iconName;
                         if (route.name == "boutique") {
                           iconName = focused ? "globe" : "globe-outline";
+                        } else if (route.name == "my_pros_boutique") {
+                          iconName = focused ? "home" : "home-outline";
                         } else if (route.name == "contact") {
                           iconName = focused ? "list" : "list-outline";
                         }
@@ -230,6 +250,7 @@ const Navigation = () => {
                 }
               }>
                 <Tab.Screen name="boutique" component={BoutiqueStack} />
+                <Tab.Screen name="my_pros_boutique" component={MyProsBoutiqueStack} />
                 <Tab.Screen name="contact" component={ContactStack} />
               </Tab.Navigator>
               )

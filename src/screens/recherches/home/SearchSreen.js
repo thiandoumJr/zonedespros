@@ -583,7 +583,7 @@ const SearchScreen = ({ route, navigation }) => {
           /> ) : ((!isInternetReachable) ? 
               <View style={{flexDirection: "column", justifyContent: "center", alignItems: "center", alignSelf: "center", marginVertical: 30, marginHorizontal: 5}}>
                   <Image source={require("../../../../assets/wifi-off.png")} style={{width:200, height:200}} resizeMode="contain"/>
-                  <Text style={{...styles.normalText, marginTop: 10, fontSize: 18}}>
+                  <Text style={{...styles.normalText, marginTop: 10, fontSize: 18, textAlign: "center"}}>
                     Veuillez vérifier votre connexion internet
                   </Text>
               </View>
@@ -591,13 +591,13 @@ const SearchScreen = ({ route, navigation }) => {
             : (unavailableService ?
               <View style={{flexDirection: "column", justifyContent: "center", alignItems: "center", alignSelf: "center", marginVertical: 30, marginHorizontal: 5}}>
                   <Image source={require("../../../../assets/unavailable-service.png")} style={{width:100, height:150}} resizeMode="contain"/>
-                  <Text style={{...styles.normalText, marginTop: 10, fontSize: 18}}>
+                  <Text style={{...styles.normalText, marginTop: 10, fontSize: 18, textAlign: "center"}}>
                     Le service sera disponible dans quelque temps.
                   </Text>
               </View>
             :
               <View style={{...styles.panel, marginTop : 30}}>
-                  <Text style={styles.normalText}>
+                  <Text style={{...styles.normalText, textAlign: "center"}}>
                     Aucune boutique n'a été trouvée pour cette recherche.
                   </Text>
               </View>
@@ -606,7 +606,7 @@ const SearchScreen = ({ route, navigation }) => {
             } 
 
           <TouchableOpacity style={{...styles.btn}} onPress={() => onShare()}>
-              <Text style={styles.btnText}>Envoyer l'app à Mon tailleur</Text>
+              <Text style={styles.btnText}>Envoyer l'app à Mes Pros</Text>
           </TouchableOpacity>
 
           <TouchableOpacity onPress={() => setIsAtelierModalVisible(true)}>
@@ -757,7 +757,7 @@ const SearchScreen = ({ route, navigation }) => {
                           <View style={{flexDirection: "row", alignItems: "center"}}>
                             <Ionicons name='flag' color={appMainColor} size={30} />
                             <Text style={{fontSize: 19, fontWeight: "bold"}}>
-                              {" Choisissez votre pays d'étude :"}
+                              {" Choisissez votre pays :"}
                             </Text>
                           </View>
                           <TouchableOpacity onPress={() => {setIsPaysModalVisible(false)}}

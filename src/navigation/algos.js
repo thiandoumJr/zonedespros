@@ -1,4 +1,3 @@
-
 export const diffMoisFromNow = (date)  => {
     let now = new Date().getTime();
     date = new Date(date).getTime();
