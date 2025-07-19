@@ -31,6 +31,24 @@ const HeaderBoutique = ({ boutique, navigation }) => {
     }
   };
 
+  const sendWhatsapp = async ({formattedNumber="", message=""}) => {
+    
+    // Create the WhatsApp URL with your business phone number
+    // The URL includes the phone number and an optional pre-filled message
+    const url = `https://wa.me/${formattedNumber}?text=${encodeURIComponent(message)}`;
+    
+    // Check if WhatsApp is installed on the device
+    const canOpen = await Linking.canOpenURL(url);
+    
+    if (canOpen) {
+      await Linking.openURL(url);
+    } else {
+      // WhatsApp is not installed, open in browser instead
+      const browserUrl = `https://api.whatsapp.com/send?phone=${formattedNumber}&text=${encodeURIComponent(message)}`;
+      await Linking.openURL(browserUrl);
+    }
+  };
+
   return (
     <SafeAreaView style={styles.bande}>
       <TouchableOpacity
@@ -61,13 +79,27 @@ const HeaderBoutique = ({ boutique, navigation }) => {
         <Text numberOfLines={2} style={styles.smallText}>
           {boutique.adresse}
         </Text>
-        <TouchableOpacity 
-          style={{paddingHorizontal: 10, paddingVertical: 5, flexDirection: "row", justifyContent: "flex-start", alignItems: "center"}}
-          onPress={() => makeCall(boutique.telephone1 || boutique.telephone2)}
-        >
-          <Ionicons name="call" color={"black"} size={30}/>
-          <Text style={styles.smallText}> {boutique.telephone1 || boutique.telephone2}</Text>
-        </TouchableOpacity>
+        
+        <View style={{flexDirection: "row", alignItems: "center", justifyContent: "center"}}>
+          <TouchableOpacity 
+            style={{paddingHorizontal: 10, paddingVertical: 5, flexDirection: "row", justifyContent: "flex-start", alignItems: "center"}}
+            onPress={() => makeCall(boutique.telephone1 || boutique.telephone2)}
+          >
+            <Ionicons name="call" color={"black"} size={30}/>
+            <Text style={styles.smallText}> {boutique.telephone1 || boutique.telephone2}</Text>
+          </TouchableOpacity>
+          <Text style={styles.smallText}> | </Text>
+          <TouchableOpacity 
+            style={{padding: 5}}
+            onPress={() => sendWhatsapp({formattedNumber: boutique.telephone1 || boutique.telephone2, message: ""})}
+          >
+            <Image 
+                source={require("../../../assets/images/whatsapp.png")}
+                style={{height: 32, width: 32}} 
+                resizeMode="contain"
+            />
+          </TouchableOpacity>
+        </View>
       </View>
 
       {isPhotoBoutiqueModalVisible &&

@@ -15,7 +15,7 @@ import {
   Platform, Dimensions,
   Linking, Alert
 } from "react-native"; 
-import { API_SERVER, appMainColor } from "../../../../assets/constants";
+import { API_SERVER, appMainColor, lightAppMainColor } from "../../../../assets/constants";
 import HeaderBoutique from "../../../components/header/HeaderBoutique";
 
 
@@ -61,6 +61,25 @@ const BoutiqueShowroom = ({ route, navigation }) => {
               }
           })
           .catch((err) => console.error("An error occurred", err));
+        }
+    };
+
+
+    const sendWhatsapp = async ({formattedNumber="", message=""}) => {
+        
+        // Create the WhatsApp URL with your business phone number
+        // The URL includes the phone number and an optional pre-filled message
+        const url = `https://wa.me/${formattedNumber}?text=${encodeURIComponent(message)}`;
+        
+        // Check if WhatsApp is installed on the device
+        const canOpen = await Linking.canOpenURL(url);
+        
+        if (canOpen) {
+          await Linking.openURL(url);
+        } else {
+          // WhatsApp is not installed, open in browser instead
+          const browserUrl = `https://api.whatsapp.com/send?phone=${formattedNumber}&text=${encodeURIComponent(message)}`;
+          await Linking.openURL(browserUrl);
         }
     };
 
@@ -159,16 +178,19 @@ const BoutiqueShowroom = ({ route, navigation }) => {
               
               <View style={{ flex: 1, flexDirection: 'column', alignItems: 'flex-start', marginHorizontal: 10, marginVertical: 10 }}>
                 <Text style={{...styles.h5, textAlign: "left"}}>{item && item.categorie && item.categorie.nom} {"/"} {item.nom}</Text>
-                <Text style={styles.normalText}>
-                  <Text style={{...styles.normalText, fontWeight: "800"}}>
-                    {item.prixSansAchatTissuTTC} {(boutique && boutique.structure && boutique.structure.pays && 
-                    boutique.structure.pays.monnaie && boutique.structure.pays.monnaie.symbole) || "Fcfa"}</Text> (sans tissu)
-                </Text>
-                <Text style={styles.normalText}>
-                  <Text style={{...styles.normalText, fontWeight: "800"}}>
-                    {item.prixAvecAchatTissuTTC} {(boutique && boutique.structure && boutique.structure.pays && 
-                    boutique.structure.pays.monnaie && boutique.structure.pays.monnaie.symbole) || "Fcfa"}</Text> (avec tissu)
-                </Text>
+                
+                <View style={{ flexDirection: 'column', backgroundColor: appMainColor, borderRadius: 50, padding: 10, marginTop: 20 }}>
+                  <Text style={styles.normalText}>
+                    <Text style={{...styles.normalText, fontWeight: "800"}}>
+                      {item.prixSansAchatTissuTTC} {(boutique && boutique.structure && boutique.structure.pays && 
+                      boutique.structure.pays.monnaie && boutique.structure.pays.monnaie.symbole) || "Fcfa"}</Text> (sans tissu)
+                  </Text>
+                  <Text style={styles.normalText}>
+                    <Text style={{...styles.normalText, fontWeight: "800"}}>
+                      {item.prixAvecAchatTissuTTC} {(boutique && boutique.structure && boutique.structure.pays && 
+                      boutique.structure.pays.monnaie && boutique.structure.pays.monnaie.symbole) || "Fcfa"}</Text> (avec tissu)
+                  </Text>
+                </View>
               </View>
           </View>
       );
@@ -205,8 +227,9 @@ const BoutiqueShowroom = ({ route, navigation }) => {
                         style={{width: Dimensions.get("window").width}}
                     />
                   : 
-                    <View style={styles.panel}>
-                        <Text style={styles.normalText}>
+                    <View style={{flexDirection: "column", alignItems: "center", justifyContent: "center", marginVertical: 20}}>
+                        <Image style={{ width: 200, height: 200}} source={require('../../../../assets/images/no-article.jpg')} resizeMode="contain" />
+                        <Text style={{...styles.normalText, fontWeight: "bold", marginTop: 10}}>
                             Ce rayon ne présente pas d'articles.
                         </Text>
                     </View>
@@ -251,6 +274,17 @@ const BoutiqueShowroom = ({ route, navigation }) => {
                 style={{position: "absolute", padding: 2, bottom: 10, left: 10}}
           >
                 <Ionicons name="call" color='black' size={40} />
+          </TouchableOpacity>
+
+          <TouchableOpacity 
+                      style={{position: "absolute", padding: 2, bottom: 10, right: 10}}
+                      onPress={() => sendWhatsapp({formattedNumber: boutique.telephone1 || boutique.telephone2, message: ""})}
+                    >
+                      <Image 
+                          source={require("../../../../assets/images/whatsapp.png")}
+                          style={{height: 48, width: 48}} 
+                          resizeMode="contain"
+                      />
           </TouchableOpacity>
 
           <View style={{ marginBottom: 150}}></View>

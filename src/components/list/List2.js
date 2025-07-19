@@ -13,14 +13,14 @@ import { appMainColor } from "../../../assets/constants";
 
 
 // the filter
-const List2 = ({boutiques, navigation, page, setPage, size, endPoint, requestPaginatedBoutiques, setIsloading}) => {
+const List2 = ({boutiques, navigation, page, setPage, size, listPhoneNumber, endPoint, requestPaginatedBoutiques, setIsLoadingMyProScreen}) => {
   
 
   const Item = ({ item }) => (
     
     <Pressable
       onPress={() => {
-          navigation.navigate('boutique_showroom', {boutique: item, navigation: navigation});
+          navigation.navigate('pro_boutique_showroom', {boutique: item, navigation: navigation});
       }}
       style={{borderBottomWidth: 1, borderColor: appMainColor}}
     >
@@ -37,10 +37,10 @@ const List2 = ({boutiques, navigation, page, setPage, size, endPoint, requestPag
         <Text style={styles.h4}>
           {item.structure && item.structure.nomCommercial}
         </Text>
-        <Text style={styles.normalText}>
+        <Text style={{...styles.normalText, textAlign: "center"}}>
           {item.adresse}
         </Text>
-        <Text style={styles.normalText}>
+        <Text style={{...styles.normalText, textAlign: "center"}}>
           {item.telephone1 || item.telephone2}
         </Text>
       </View>
@@ -48,35 +48,35 @@ const List2 = ({boutiques, navigation, page, setPage, size, endPoint, requestPag
   );
 
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={{flexDirection: "column"}}>
       <FlatList
-        data={boutiques}
+        data={boutiques?.content}
         renderItem={({item}) => <Item item={item} key={item.id}/>}
         keyExtractor={(item) =>  item.id}
       />
 
 
       <View style={styles.pagination}>
-          {page>0 ? 
+          {!(boutiques?.first) ? 
             <TouchableOpacity onPress={() => {
-                setIsloading(true);
-                requestPaginatedBoutiques({page: page -1, size: size, endPoint: endPoint});
+                setIsLoadingMyProScreen(true);
+                requestPaginatedBoutiques({page: page -1, size: size, endPoint: endPoint, listPhoneNumber: listPhoneNumber});
                 setPage(page -1);
               }} style={styles.btnPagination}>
                   <Ionicons name='chevron-back-outline' color={appMainColor} size={20}/><Text style={{color: appMainColor}}> Précédent</Text>
             </TouchableOpacity> : <View></View>}
       
       
-          {(boutiques && (boutiques.length == size)) ?
+          {!(boutiques?.last)  ?
             <TouchableOpacity onPress={() => {
-                setIsloading(true);
-                requestPaginatedBoutiques({page: page +1, size: size, endPoint: endPoint});
+                setIsLoadingMyProScreen(true);
+                requestPaginatedBoutiques({page: page +1, size: size, endPoint: endPoint, listPhoneNumber: listPhoneNumber});
                 setPage(page +1);
               }} style={styles.btnPagination}>
                   <Text style={{color: appMainColor}}>Suivant </Text><Ionicons name='chevron-forward-outline' color={appMainColor} size={20}/>
             </TouchableOpacity> : <View></View>}
       </View>
-    </SafeAreaView>
+    </View>
   );
 };
 const styles = StyleSheet.create({

@@ -1,12 +1,12 @@
 import React, { useEffect, useState, useContext } from 'react';
 import { View, Text, FlatList, TouchableOpacity, StyleSheet, PermissionsAndroid, Platform, Alert, ActivityIndicator, TextInput, Image } from 'react-native';
-import { appMainColor, gray } from '../../../../assets/constants';
+import { appMainColor, gray } from '../../../assets/constants';
 import { Ionicons } from '@expo/vector-icons';
-import { AuthContext } from '../../../navigation';
-import { loadContacts, initDb, loadSelectedProsFromDb, insertContactOnDb, deleteContactOnDb } from '../../../navigation/DatabaseInteraction';
+import { AuthContext } from '../../navigation';
+import { loadContacts, initDb, loadSelectedProsFromDb, insertContactOnDb, deleteContactOnDb } from '../../navigation/DatabaseInteraction';
 import * as Contacts from 'expo-contacts';
 
-export const ContactSelectionScreen = ({route, navigation}) => {
+export const ProsContactsSelection = ({isProsContactsSelectionModalVisible, setIsProsContactsSelectionModalVisible}) => {
     const {selectedPros, setSelectedPros, updateSelectedPros, contacts, setContacts, updateContacts
         , filteredContacts, setFilteredContacts, updateFilteredContacts
         , hasSearchedProsOnZDP, setHasSearchedProsOnZDP, updateHasSearchedProsOnZDP} = useContext(AuthContext);
@@ -15,6 +15,7 @@ export const ContactSelectionScreen = ({route, navigation}) => {
 
     const [isSearchInputVisible, setIsSearchInputVisible] = useState(false);
     const [textInput, setTextInput] = useState("");
+    const [isProFilteringActive, setIsProFilteringActive] = useState(false);
 
 
     const performFilterList = (filterValue) => {
@@ -45,6 +46,8 @@ export const ContactSelectionScreen = ({route, navigation}) => {
 
             return [...cont];
         });
+
+        setIsProFilteringActive(isPro);
     };
 
 
@@ -99,7 +102,6 @@ export const ContactSelectionScreen = ({route, navigation}) => {
             setSelectedPros(prev => [...prev, contactId]);
             insertContactOnDb(contact);
         }
-        setHasSearchedProsOnZDP(false);
     };
 
 
@@ -134,7 +136,7 @@ export const ContactSelectionScreen = ({route, navigation}) => {
 
     if (loading) {
         return (
-            <View style={{...styles.container, alignItems: "center", justifyContent: "center"}}>
+            <View style={{...styles.container, alignItems: "center", justifyContent: "center", backgroundColor: "white", width: "100%"}}>
                 <ActivityIndicator size={30} color={appMainColor}/>
                 <Text>Chargement contacts...</Text>
             </View>
@@ -143,56 +145,65 @@ export const ContactSelectionScreen = ({route, navigation}) => {
 
     return (
             <View style={styles.container}>
-                <View style={{backgroundColor: appMainColor, paddingTop: 30, paddingBottom: 20}}>
-                    <Text style={{...styles.header, textAlign: "left", paddingLeft: 20}}>Selectionnes tes contacts Pros:</Text>
-                    <Text style={{...styles.header4}}>tailleurs, ateliers, boutiquiers, horlogiers</Text>
-                </View>
-
-                {isSearchInputVisible &&
-                    <View style={{width: "100%", backgroundColor: "white"}}>
-                        <TextInput
-                            placeholder = {"écrire ici ..."}
-                            value = {textInput}
-                            onChangeText = {onChangeTextInput}
-                            style = {styles.inputText}
-                        />
+                <View style={{flexDirection: "column"}}>
+                    <View style={{backgroundColor: "white", paddingTop: 30, paddingBottom: 20, borderBottomWidth: 2}}>
+                        <Text style={{...styles.header2, textAlign: "left", paddingLeft: 20}}>Selectionnes tes contacts Pros:</Text>
+                        <Text style={{...styles.header4}}>tailleurs, ateliers, boutiquiers, horlogiers</Text>
                     </View>
-                }
 
-                <FlatList
-                    data={(filteredContacts && (filteredContacts.length > 0) && filteredContacts)}
-                    keyExtractor={(item) => item.id}
-                    renderItem={renderContactItem}
-                    ListEmptyComponent={<Text style={styles.emptyList}>Pas de contacts trouvés.</Text>}
-                    ListFooterComponent={(filteredContacts && (filteredContacts.length > 0) ? 
-                            <View style={{height: 70, width: "100%", backgroundColor: "white"}}></View> : null)}
-                />
+                    {isSearchInputVisible &&
+                        <View style={{width: "100%", backgroundColor: "white"}}>
+                            <TextInput
+                                placeholder = {"écrire ici ..."}
+                                value = {textInput}
+                                onChangeText = {onChangeTextInput}
+                                style = {{...styles.inputText, alignSelf: "center"}}
+                            />
+                        </View>
+                    }
 
-                <View style = {{ width: "100%", height: 70 , position: 'absolute', bottom: 0
-                    , flexDirection: "row", justifyContent: "space-around", alignItems: "center" }}>
-                    <TouchableOpacity style = {styles.floatingButton} onPress = {() => {
-                        if(isSearchInputVisible) {
-                            setIsSearchInputVisible(false);
-                            setTextInput("");
-                            performFilterList("");
-                        }else{
-                            setIsSearchInputVisible(true);
-                        }
-                    }}>
-                        <Ionicons name = "search-outline" size = {30} color = {appMainColor} />
-                    </TouchableOpacity>
+                    <FlatList style={{flex: 1}}
+                        data={(filteredContacts && (filteredContacts.length > 0) && filteredContacts)}
+                        keyExtractor={(item) => item.id}
+                        renderItem={renderContactItem}
+                        ListEmptyComponent={<Text style={styles.emptyList}>{(contacts && contacts.length> 0) ? "Pas de contacts trouvés." : "Donnez la permission pour accéder à vos contacts"}</Text>}
+                        ListFooterComponent={(filteredContacts && (filteredContacts.length > 0) ? 
+                                <View style={{height: 70, width: "100%", backgroundColor: "white"}}></View> : null)}
+                    />
 
-                    <TouchableOpacity style = {styles.floatingButton} onPress = {() => performFilterPros(true)}>
-                        <Text style={{fontSize: 15, color: appMainColor, fontWeight: "500"}}>PRO</Text>
-                    </TouchableOpacity>
+                    <View style = {{ width: "100%", height: 70 , bottom: 0, backgroundColor: "white"
+                        , flexDirection: "row", justifyContent: "space-around", alignItems: "center", borderTopWidth: 2}}>
+                        <TouchableOpacity style = {styles.floatingButton} onPress = {() => {
+                            if(isSearchInputVisible) {
+                                setIsSearchInputVisible(false);
+                                setTextInput("");
+                                performFilterList("");
+                            }else{
+                                setIsSearchInputVisible(true);
+                            }
+                        }}>
+                            <Ionicons name = "search-outline" size = {30} color = {appMainColor} />
+                        </TouchableOpacity>
 
-                    <TouchableOpacity style = {styles.floatingButton} onPress = {() => navigation.navigate("my_pros_boutique")}>
-                        <Ionicons name = "shirt-outline" size = {30} color = {appMainColor} />
-                    </TouchableOpacity>
+                        <TouchableOpacity style = {styles.floatingButton} onPress = {() => {isProFilteringActive ? performFilterPros(false) : performFilterPros(true) }}>
+                            {isProFilteringActive ? 
+                                <Ionicons name = "add-circle-outline" size = {30} color = {appMainColor} />
+                                : <Text style={{fontSize: 15, color: appMainColor, fontWeight: "500"}}>PRO</Text> 
+                            }
+                        </TouchableOpacity>
 
-                    <TouchableOpacity style = {styles.floatingButton} onPress = {() => {setLoading(true); loadingContactsConfiguration();}}>
-                        <Ionicons name = "reload-outline" size = {30} color = {appMainColor} />
-                    </TouchableOpacity>
+                        <TouchableOpacity style = {styles.floatingButton} onPress = {() => {
+                                setIsProsContactsSelectionModalVisible(false);
+                                performFilterList("");
+                                setHasSearchedProsOnZDP(false);
+                            }}>
+                            <Ionicons name = "home-outline" size = {30} color = {appMainColor} />
+                        </TouchableOpacity>
+
+                        <TouchableOpacity style = {styles.floatingButton} onPress = {() => {setLoading(true); loadingContactsConfiguration();}}>
+                            <Ionicons name = "reload-outline" size = {30} color = {appMainColor} />
+                        </TouchableOpacity>
+                    </View>
                 </View>
             </View>
     );
@@ -276,6 +287,7 @@ const styles = StyleSheet.create({
         marginTop: 50,
         fontSize: 16,
         color: '#777',
+        padding: 10
     },
     floatingButton: {
          padding: 10, 
@@ -302,4 +314,4 @@ const styles = StyleSheet.create({
 
 
 
-export default ContactSelectionScreen;
+export default ProsContactsSelection;

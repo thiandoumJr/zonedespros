@@ -10,21 +10,25 @@ import {
 import {Picker} from '@react-native-picker/picker';
 import NetInfo from "@react-native-community/netinfo";
 import {Ionicons} from '@expo/vector-icons';
-import { API_SERVER, appMainColor, gray, successStatus, pays, globalImages } from "../../../../assets/constants";
+import { API_SERVER, appMainColor, gray, successStatus, pays, globalImages, green } from "../../../../assets/constants";
 import List2 from "../../../components/list/List2";
+import List3 from "../../../components/list/List3";
 import Search from "../../../components/search/Search";
 import { AuthContext } from "../../../navigation/index";
 import Caller from "../../../components/loading/caller";
 import Loading from "../../../components/loading/loading";
 import Diapo from "../../../components/other/Diapo";
+import ProsContactsSelection from "../../../components/other/ProsContactsSelection";
 
 const MyProScreen = ({ route, navigation }) => {
   const {selectedPros, setSelectedPros, updateSelectedPros, contacts, setContacts, updateContacts, 
     userData, setUserData, preferredBoutiques, setPreferredBoutiques, appData, setAppData,
-    hasSearchedProsOnZDP, setHasSearchedProsOnZDP, updateHasSearchedProsOnZDP} = useContext(AuthContext);
+    hasSearchedProsOnZDP, setHasSearchedProsOnZDP, updateHasSearchedProsOnZDP,
+    isLoadingMyProScreen, setIsLoadingMyProScreen} = useContext(AuthContext);
 
   const [myProContacts, setMyProContacts] = useState([]);
   const [adjustedContacts, setAdjustedContacts] = useState([]);
+  const [notFoundProsContactsOnZDP, setNotFoundProsContactsOnZDP] = useState([]);
   
   const [data, setData] = useState({});
   const [page, setPage] = useState(0);
@@ -33,13 +37,13 @@ const MyProScreen = ({ route, navigation }) => {
 
   const [isInternetReachable, setIsInternetReachable] = useState(true);
   const [unavailableService, setUnavailableService] = useState(false);
-  const [isLoading, setIsloading] = useState(true);
   const [toLoad, setToLoad] = useState("");
   const [isLoadingTag, setIsLoadingTag] = useState(true);
 
   const [isLoading2, setIsLoading2] = useState(false);
 
   const [isAtelierModalVisible, setIsAtelierModalVisible] = useState(false);
+  const [isProsContactsSelectionModalVisible, setIsProsContactsSelectionModalVisible] = useState(false);
   const [isPaysModalVisible, setIsPaysModalVisible] = useState(false);
   const [paysToRender, setPaysToRender] = useState([]);
 
@@ -75,7 +79,7 @@ const MyProScreen = ({ route, navigation }) => {
 
   useEffect(() => {
       /*setIsLoadingTag(true);
-      setIsloading(true);
+      setIsLoadingMyProScreen(true);
       setToLoad(<Caller callback={() => customizedSearch()}/>); */
   }, []);
 
@@ -204,7 +208,7 @@ const MyProScreen = ({ route, navigation }) => {
 
 
                   //requêter boutiques
-                  searchRegistredProsOnZDP(allNumbers);
+                  searchRegistredProsOnZDP(allNumbers, filtered);
 
                   setAdjustedContacts(allNumbers);
              
@@ -246,26 +250,42 @@ const MyProScreen = ({ route, navigation }) => {
   }
 
 
-  const searchRegistredProsOnZDP = (numbers) => {
-    //https://www.zonedespros.com/api/public/boutiques/list-number?listPhoneNumber=["7756664999", "782454433"]
+
+  const searchRegistredProsOnZDP = (numbers, filteredProsContacts) => {
+    //https://www.zonedespros.com/api/public/boutiques/list-number?listPhoneNumber=7756664999, 782454433
     console.log("EEEEENNNNNNNNNNTTTTTTTTTTEEEEEEEEEEERRRRRRRRRRRRRR");
-    tagSearch({endpoint:"/api/public/boutiques/list-number?listPhoneNumber=" + numbers, page: page, size: size});
+    tagSearch({endpoint:"/api/public/boutiques/list-number", listPhoneNumber: numbers, page: page, size: size, filteredProsContacts: filteredProsContacts});
   }
 
 
-  const tagSearch = async ({endpoint="", page = -1, size = 7}) => {
-    var myHeaders = new Headers();
-    myHeaders.append("Content-Type", "application/json");
+  const tagSearch = async ({endpoint="", listPhoneNumber = [], page = -1, size = 7, filteredProsContacts = []}) => {
     console.log(API_SERVER + endpoint);
-    fetch(API_SERVER + endpoint /*+ "&actif=True" + '&page=' + page + '&size=' + size + "&pays=" + activePays.id*/, {
-      headers: myHeaders,
+    fetch(API_SERVER + endpoint /* + "&pays=" + activePays.id*/, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+          isActivated: true,
+          listPhoneNumber: listPhoneNumber,
+          size: size,
+          page: page
+       }),
     })
       .then((res) => res.json())
       .then((resJson) => {
         console.log(resJson); 
         setData(resJson);
         setUnavailableService(false);
-        
+
+        if (resJson && resJson.contacts && (resJson.contacts.length > 0)) {
+          setNotFoundProsContactsOnZDP(
+            filteredProsContacts.filter((contact) =>
+              contact && contact.fullPhoneNumber && resJson.contacts.includes(contact.fullPhoneNumber)
+            )
+          );
+        } 
+
       })
       .catch((error) => {
         console.log(error); setData({});
@@ -282,12 +302,12 @@ const MyProScreen = ({ route, navigation }) => {
           }
         });
       })
-      .finally(() => {setIsloading(false); setToLoad("");});
+      .finally(() => {setIsLoadingMyProScreen(false); setToLoad("");});
   };
 
 
 
-  if(contacts && (contacts.length>0) && !(selectedPros && selectedPros.length>0)) {
+  if((contacts && (contacts.length>0) && (!(selectedPros && selectedPros.length>0))) || (!(contacts && contacts.length>0))) {
     return(
       <View style={styles.container}>
         <View style={{backgroundColor: appMainColor, width: "100%"}}>
@@ -300,6 +320,7 @@ const MyProScreen = ({ route, navigation }) => {
         <View style={{flexDirection: "column", alignItems: "center", justifyContent: "center", marginVertical: 20}}>
 
             <Diapo
+                  adjustmentIndex={0}
                   celebrity={null}
                   beforeCelebrityShow={[]}
                   afterCelebrityShow={[{
@@ -335,13 +356,48 @@ const MyProScreen = ({ route, navigation }) => {
             </Text>
 
             <TouchableOpacity style={{...styles.btn, backgroundColor: (isLightOn ? appMainColor : "black")}}
-                onPress = {() => navigation.navigate("contact")}>
+                onPress = {() => {setIsProsContactsSelectionModalVisible(true)}}>
                 <Text style={{...styles.btnText, color: (isLightOn ? "black" : appMainColor)}}>
                     Sélectionner mes pros
                 </Text>
             </TouchableOpacity>
 
         </View>
+
+
+
+        {isProsContactsSelectionModalVisible &&
+                    <View style={{position: "absolute", flex:1, elevation: 2000, zIndex: 2000, backgroundColor: "white"}}>
+                      <Modal 
+                          visible={isProsContactsSelectionModalVisible} 
+                          onRequestClose = {() => {
+                            setIsProsContactsSelectionModalVisible(false); 
+                            setHasSearchedProsOnZDP(false);
+                          }}
+                          animationType="slide"
+                          transparent={true}
+                      >
+                          <View style={{...styles.centeredView, backgroundColor: "white"}}>
+                            
+                              <TouchableOpacity onPress={() => {
+                                  setIsProsContactsSelectionModalVisible(false); 
+                                  setHasSearchedProsOnZDP(false);
+                                }}
+                                    style={{...styles.btn, marginBottom: 0, marginVertical: 10}}>
+                                      <Ionicons name='arrow-back' color={appMainColor} size={30} />
+                                      <Text style={{fontWeight: "bold", fontSize:20, color: appMainColor}}>
+                                        {" Retour"}
+                                      </Text>
+                              </TouchableOpacity>
+            
+                              <ProsContactsSelection isProsContactsSelectionModalVisible={isProsContactsSelectionModalVisible} setIsProsContactsSelectionModalVisible={setIsProsContactsSelectionModalVisible}/>
+                                
+                          </View>
+                      </Modal>
+                    </View>
+
+        }
+
       </View>
     );
   }
@@ -352,8 +408,8 @@ const MyProScreen = ({ route, navigation }) => {
   return (
     <View style={styles.container}>
       <View style={{backgroundColor: appMainColor, width: "100%"}}>
-        <View style={{flexDirection: "row", alignItems: "center", justifyContent: "space-around", paddingVertical: 10}}>
-          <Image source={require('../../../../assets/images/wish_checklist.png')} style={{height: 70, width: 70}} resizeMode="cover" />
+        <View style={{flexDirection: "row", alignItems: "center", justifyContent: "flex-start", paddingVertical: 10}}>
+          <Image source={require('../../../../assets/images/wish_checklist.png')} style={{height: 70, width: 70, marginLeft: 20}} resizeMode="cover" />
           <Text style={styles.title}>Mes Contacts Pros</Text>
         </View>
 
@@ -383,7 +439,7 @@ const MyProScreen = ({ route, navigation }) => {
       }
       */}
 
-      {isLoading ? (
+      {isLoadingMyProScreen ? (
         <View style={{flex: 1, justifyContent: "center", alignItems: "center"}}>
             <ActivityIndicator size={30} color={appMainColor}/>
             <Text style={{color: "black"}}>Chargement Boutiques ...</Text>
@@ -391,17 +447,55 @@ const MyProScreen = ({ route, navigation }) => {
       ) : (
         <ScrollView style={{flex: 1}}>
        
-          {data && (data.length > 0) ? (
-          <List2
-            boutiques={data}
-            navigation={navigation}
-            size={size}
-            page={page}
-            setPage={setPage}
-            endPoint={"/api/public/boutiques/list-number?listPhoneNumber=" + adjustedContacts}
-            requestPaginatedBoutiques={tagSearch}
-            setIsloading={setIsloading}
-          /> ) : ((!isInternetReachable) ? 
+          {data?.boutiques?.content?.length > 0 ? (
+              <View style={{flex: 1}}>
+
+                <List2
+                  boutiques={data?.boutiques}
+                  navigation={navigation}
+                  size={size}
+                  page={page}
+                  setPage={setPage}
+                  endPoint={"/api/public/boutiques/list-number"}
+                  listPhoneNumber={adjustedContacts}
+                  requestPaginatedBoutiques={tagSearch}
+                  setIsLoadingMyProScreen={setIsLoadingMyProScreen}
+                /> 
+
+                <TouchableOpacity style={{...styles.btn, backgroundColor: (isLightOn ? appMainColor : "black")}}
+                      onPress = {() => onShare()}>
+                      <Text style={{...styles.btnText, color: (isLightOn ? "black" : appMainColor)}}>
+                          Envoyer l'app à d'autres pros
+                      </Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity style={{...styles.btn, marginTop: 10, backgroundColor: green}}
+                      onPress = {() => setIsProsContactsSelectionModalVisible(true)}>
+                      <Ionicons name='add-circle-outline' color={"black"} size={30} />
+                      <Text style={{...styles.btnText, color: "black", fontWeight: "bold"}}>
+                          {" "}Ajouter des pros
+                      </Text>
+                </TouchableOpacity>
+
+                {notFoundProsContactsOnZDP && (notFoundProsContactsOnZDP.length > 0) &&
+                      <View style={{ flexDirection : "column", marginHorizontal: 10, marginVertical : 20
+                        , backgroundColor: appMainColor, borderColor: appMainColor, borderWidth: 1
+                        }}>
+                        <View style={{ justifyContent: "center", alignItems: "center", marginVertical: 10 }}>
+                          <Text style={{...styles.normalText, textAlign: "center"}}>
+                            Pour découvrir l'univers magique des modéles et produits de vos Contacts Pros ci-dessous, <Text style={{fontWeight: "bold"}}>invites-les à rejoindre ZoneDesPros</Text>. 
+                          </Text>
+                        </View>
+                        
+                        <List3
+                          contacts={notFoundProsContactsOnZDP}
+                          navigation={navigation}
+                        />
+                      </View>
+                  }
+
+              </View>
+              ) : ((!isInternetReachable) ? 
               <View style={{flexDirection: "column", justifyContent: "center", alignItems: "center", alignSelf: "center", marginVertical: 30, marginHorizontal: 5}}>
                   <Image source={require("../../../../assets/wifi-off.png")} style={{width:200, height:200}} resizeMode="contain"/>
                   <Text style={{...styles.normalText, marginTop: 10, fontSize: 18, textAlign: "center"}}>
@@ -417,8 +511,9 @@ const MyProScreen = ({ route, navigation }) => {
                   </Text>
               </View>
             :
-              <View style={{flexDirection: "column", alignItems: "center", justifyContent: "center", marginVertical: 20}}>
+              <View style={{flexDirection: "column", marginVertical: 20}}>
                   <Diapo
+                        adjustmentIndex={2}
                         celebrity={null}
                         beforeCelebrityShow={[]}
                         afterCelebrityShow={[{
@@ -465,16 +560,66 @@ const MyProScreen = ({ route, navigation }) => {
                       </Text>
                   </TouchableOpacity>
 
-                  <TouchableOpacity style={{padding: 20, alignSelf: "center"}}
-                      onPress = {() => navigation.navigate("contact")}>
-                      <Text style={{...styles.btnText, color: "black", textDecorationLine: "underline", fontWeight: "bold"}}>
-                          Sélectionner mes pros
+                  <TouchableOpacity style={{...styles.btn, marginTop: 10, backgroundColor: green}}
+                      onPress = {() => setIsProsContactsSelectionModalVisible(true)}>
+                      <Ionicons name='add-circle-outline' color={"black"} size={30} />
+                      <Text style={{...styles.btnText, color: "black", fontWeight: "bold"}}>
+                          {" "}Ajouter des pros
                       </Text>
                   </TouchableOpacity>
+
+                  {myProContacts && (myProContacts.length > 0) &&
+                        <View style={{ flexDirection : "column", marginHorizontal: 10, marginVertical : 20
+                        , backgroundColor: appMainColor, borderColor: appMainColor, borderWidth: 1
+                        }}>
+                          <View style={{ justifyContent: "center", alignItems: "center", marginVertical: 10 }}>
+                            <Text style={{...styles.normalText, textAlign: "center"}}>
+                              Pour découvrir l'univers magique des modéles et produits de vos Contacts Pros ci-dessous, <Text style={{fontWeight: "bold"}}>invites-les à rejoindre ZoneDesPros</Text>. 
+                            </Text>
+                          </View>
+                          
+                          <List3
+                            contacts={myProContacts}
+                            navigation={navigation}
+                          />
+                      </View>
+                  }
               </View>
               )
             )
             } 
+
+
+            {isProsContactsSelectionModalVisible &&
+                    <View style={{position: "absolute", flex:1, elevation: 2000, zIndex: 2000, backgroundColor: "white"}}>
+                      <Modal 
+                          visible={isProsContactsSelectionModalVisible} 
+                          onRequestClose = {() => {
+                            setIsProsContactsSelectionModalVisible(false); 
+                            setHasSearchedProsOnZDP(false);
+                          }}
+                          animationType="slide"
+                          transparent={true}
+                      >
+                          <View style={{...styles.centeredView, backgroundColor: "white"}}>
+                            
+                              <TouchableOpacity onPress={() => {
+                                        setIsProsContactsSelectionModalVisible(false); 
+                                        setHasSearchedProsOnZDP(false);
+                                      }} style={{...styles.btn, marginBottom: 0, marginVertical: 10}}>
+                                      <Ionicons name='arrow-back' color={appMainColor} size={30} />
+                                      <Text style={{fontWeight: "bold", fontSize:20, color: appMainColor}}>
+                                        {" Retour"}
+                                      </Text>
+                              </TouchableOpacity>
+            
+                              <ProsContactsSelection isProsContactsSelectionModalVisible={isProsContactsSelectionModalVisible} setIsProsContactsSelectionModalVisible={setIsProsContactsSelectionModalVisible}/>
+                                
+                          </View>
+                      </Modal>
+                    </View>
+
+            }
 
           <View style={{marginBottom: 100}}></View>
           

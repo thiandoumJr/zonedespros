@@ -13,7 +13,7 @@ import { getUserData, saveUser } from "./UserData";
 import SearchScreen from "../screens/recherches/home/SearchSreen";
 import BoutiqueShowroom from '../screens/recherches/home/BoutiqueShowroom';
 import MyProScreen from '../screens/recherches/home/MyProScreen';
-import ContactScreen from '../screens/recherches/home/ContactScreen';
+import AutreScreen from '../screens/recherches/home/AutreScreen';
 import { API_SERVER, appMainColor, APP_VERSION_IN_STORE } from '../../assets/constants';
 import { loadContacts, initDb, loadSelectedProsFromDb, insertContactOnDb, deleteContactOnDb } from './DatabaseInteraction';
 import * as Contacts from 'expo-contacts';
@@ -37,10 +37,19 @@ export const AuthContext = createContext({});
 
 
 
-const ContactStack = ({navigation}) => {
+const AutreStack = ({navigation}) => {
   return (
-    <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="contact_list" component={ContactScreen}/>
+    <Stack.Navigator screenOptions={() => ({
+        headerShown: true,
+        headerTitle: "Plus",
+        headerTitleStyle: {
+          fontSize: 26,
+        },
+        headerStyle: {
+          backgroundColor: appMainColor,
+        },
+      })}>
+      <Stack.Screen name="autre_main" component={AutreScreen}/>
     </Stack.Navigator>
   );
 };
@@ -60,7 +69,8 @@ const BoutiqueStack = ({navigation}) => {
 const MyProsBoutiqueStack = ({navigation}) => {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="mpb_main_screen" component={MyProScreen}/>
+      <Stack.Screen name="pro_boutique_main_screen" component={MyProScreen}/>
+      <Stack.Screen name="pro_boutique_showroom" component={BoutiqueShowroom}/>
     </Stack.Navigator>
   );
 };
@@ -86,6 +96,8 @@ const Navigation = () => {
   const [isWhereToGoDetermined, setIsWhereToGoDetermined ] = useState(false);
   const [isLoading2, setIsLoading2] = useState(false);
   const [toLoad, setToLoad] = useState();
+
+  const [isLoadingMyProScreen, setIsLoadingMyProScreen] = useState(true);
 
   const [selectedPros, setSelectedPros] = useState([]);
   const updateSelectedPros = (newState) => {
@@ -151,6 +163,7 @@ const Navigation = () => {
 
   const loadingContactsConfiguration = () => {
           (async () => {
+              
               const { status } = await Contacts.requestPermissionsAsync();
               if (status === 'granted') {
                   loadContacts().then((lc) => {
@@ -167,6 +180,7 @@ const Navigation = () => {
   
               } else {
                   Alert.alert('Contacts Inaccessibles', 'Donnes les permissions pour accéder à tes contacts et les afficher pour toi.');
+                  setIsLoadingMyProScreen(false);
               }
   
               //setIsLoading2(false);
@@ -212,6 +226,7 @@ const Navigation = () => {
     <AuthContext.Provider value={{userData, setUserData, updateUserData, selectedPros, setSelectedPros, updateSelectedPros
       , contacts, setContacts, updateContacts, filteredContacts, setFilteredContacts, updateFilteredContacts
       , hasSearchedProsOnZDP, setHasSearchedProsOnZDP, updateHasSearchedProsOnZDP
+      , isLoadingMyProScreen, setIsLoadingMyProScreen
       , preferredBoutiques, setPreferredBoutiques, appData, setAppData}}>
           <NavigationContainer theme={MyTheme}>
             {(userData)?
@@ -233,7 +248,7 @@ const Navigation = () => {
                           iconName = focused ? "globe" : "globe-outline";
                         } else if (route.name == "my_pros_boutique") {
                           iconName = focused ? "home" : "home-outline";
-                        } else if (route.name == "contact") {
+                        } else if (route.name == "autre") {
                           iconName = focused ? "list" : "list-outline";
                         }
                         return (
@@ -251,7 +266,7 @@ const Navigation = () => {
               }>
                 <Tab.Screen name="boutique" component={BoutiqueStack} />
                 <Tab.Screen name="my_pros_boutique" component={MyProsBoutiqueStack} />
-                <Tab.Screen name="contact" component={ContactStack} />
+                <Tab.Screen name="autre" component={AutreStack} />
               </Tab.Navigator>
               )
             :

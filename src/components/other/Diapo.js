@@ -7,7 +7,7 @@ import { blue } from "../../../assets/constants";
 
 
 
-const Diapo = ({ celebrity, beforeCelebrityShow, afterCelebrityShow }) => {
+const Diapo = ({ celebrity, beforeCelebrityShow, afterCelebrityShow, adjustmentIndex }) => {
     const [toRenderBefore, setToRenderBefore] = useState([]);
     const [toRenderAfter, setToRenderAfter] = useState([]);
     const [toRenderCelebrity, setToRenderCelebrity] = useState([]);
@@ -31,7 +31,7 @@ const Diapo = ({ celebrity, beforeCelebrityShow, afterCelebrityShow }) => {
             console.log(numberOfDiapos.current);
             console.log('index:');
             console.log(index);
-            translateX.value = withTiming(Number(+((numberOfDiapos.current * widthScreen.current) / 2) - (widthScreen.current / 2) - (index * widthScreen.current)) 
+            translateX.value = withTiming(Number(+((numberOfDiapos.current * widthScreen.current) / 2) - (widthScreen.current / 2) - ((index + adjustmentIndex) * widthScreen.current)) 
             , {
                 duration: 500,
                 easing: Easing.inOut(Easing.ease),
@@ -65,7 +65,7 @@ const Diapo = ({ celebrity, beforeCelebrityShow, afterCelebrityShow }) => {
       setToRenderCelebrity([...celeb]);
       setRendered(true);
       numberOfDiapos.current = before.length + after.length + celeb.length ;
-      translateX.value = Number(+((numberOfDiapos.current * widthScreen.current) / 2) - (widthScreen.current / 2) - (0 * widthScreen.current));
+      translateX.value = Number(+((numberOfDiapos.current * widthScreen.current) / 2) - (widthScreen.current / 2) - (adjustmentIndex * widthScreen.current));
     };
 
 

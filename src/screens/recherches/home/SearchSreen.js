@@ -5,7 +5,7 @@ import {
   Text,
   View,
   ScrollView, Share,
-  TouchableOpacity, Alert, Image, SafeAreaView
+  TouchableOpacity, Alert, Image, SafeAreaView, Linking
 } from "react-native";
 import {Picker} from '@react-native-picker/picker';
 import NetInfo from "@react-native-community/netinfo";
@@ -101,6 +101,8 @@ const SearchScreen = ({ route, navigation }) => {
       message += "=> Disponible sur App Store!\n\n";
     }
 
+    message += "=> Site web : https://www.zonedespros.com \n\n";
+
     try {
       const result = await Share.share({
         message: message,
@@ -110,6 +112,24 @@ const SearchScreen = ({ route, navigation }) => {
       Alert.alert(error.message);
     }
   }
+
+
+
+  const  handleRedirectToUrl = async (url) => {
+        
+        // Create the WhatsApp URL with your business phone number
+        // The URL includes the phone number and an optional pre-filled message
+        
+        // Check if WhatsApp is installed on the device
+        const canOpen = await Linking.canOpenURL(url);
+        
+        if (canOpen) {
+          await Linking.openURL(url);
+        }
+  };
+
+
+
 
 
   const customizedSearch = () => {
@@ -523,12 +543,9 @@ const SearchScreen = ({ route, navigation }) => {
   return (
     <View>
       <View style={{backgroundColor: appMainColor, width: "100%"}}>
-        <View style={{flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginHorizontal: 10}}>
+        <View style={{flexDirection: "row", alignItems: "center", justifyContent: "flex-start", marginHorizontal: 10}}>
+          <Ionicons name='earth-outline' color="black" size={40} style={{marginLeft: 15}}/>
           <Text style={styles.title}>Découvrir</Text>
-          <TouchableOpacity 
-              onPress={() => {}} style={{borderBottomWidth: 1, marginTop: 5, marginLeft: 5}}>
-                <Text style={styles.VAR}>{}</Text>
-          </TouchableOpacity>
         </View>
 
         <Search onSearch={() => {
@@ -609,7 +626,7 @@ const SearchScreen = ({ route, navigation }) => {
               <Text style={styles.btnText}>Envoyer l'app à Mes Pros</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity onPress={() => setIsAtelierModalVisible(true)}>
+          <TouchableOpacity onPress={() => handleRedirectToUrl("https://www.zonedespros.com")}>
             <Text style={{...styles.link, textAlign: "center"}}>
               <Text style={{color: "black"}}>Tu as un atelier ? </Text> {"\n"} Rejoins ZoneDesPros {"\n"} en cliquant ici! 
             </Text>

@@ -1,6 +1,6 @@
 import { Platform } from 'react-native' 
 
-export const API_SERVER = "http://www.zonedespros.com" //"http://192.168.1.9:8000"
+export const API_SERVER = "https://www.zonedespros.com" //"http://192.168.1.9:8000"
 //WARNING DO NOT TOUCH! CRITICAL DATA!
 export const APP_VERSION_IN_STORE = {
   'APPLE_STORE': '24-03-2025', 
@@ -8,6 +8,7 @@ export const APP_VERSION_IN_STORE = {
 }
 
 export const appMainColor = (Platform.OS == "ios") ? 'rgba(230, 155, 153, 1)' : 'rgba(248, 169, 164, 1)' //"#4DD4FF"
+export const lightAppMainColor = (Platform.OS == "ios") ? 'rgba(230, 155, 153, 0.7)' : 'rgba(248, 169, 164, 0.7)' //"#4DD4FF"
 export const blue = (Platform.OS == "ios") ? 'rgba(60, 200, 255, 1)' : 'rgba(77, 212, 255, 1)' //"#4DD4FF"
 export const gray = 'rgba(232, 232, 232, 1)' //"#E8E8E8"
 export const lightBlue = (Platform.OS == "ios") ? 'rgba(172, 225, 255, 1)' : 'rgba(194, 231, 255, 1)' //"#C2E7FF"

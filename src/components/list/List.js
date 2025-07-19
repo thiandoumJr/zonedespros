@@ -37,10 +37,10 @@ const List = ({boutiques, navigation, page, setPage, size, requestPaginatedBouti
         <Text style={styles.h4}>
           {item.structure && item.structure.nomCommercial}
         </Text>
-        <Text style={styles.normalText}>
+        <Text style={{...styles.normalText, textAlign: "center"}}>
           {item.adresse}
         </Text>
-        <Text style={styles.normalText}>
+        <Text style={{...styles.normalText, textAlign: "center"}}>
           {item.telephone1 || item.telephone2}
         </Text>
       </View>
