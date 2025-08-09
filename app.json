@@ -20,16 +20,29 @@
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.zonedespros"
+      "bundleIdentifier": "com.zonedespros",
+      "config": {
+        "googleMapsApiKey": "AIzaSyCmLkefmELbid8nnPE78MP-AQE9iHE6ztg"
+      },
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "$(PRODUCT_NAME) nécessite l'accés à votre localisation pour vous afficher la carte des."
+      }
     },
     "android": {
       "package": "com.zonedespros",
-      "versionCode": 4,
+      "versionCode": 9,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#F1F1FB"
+      },"config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyCmLkefmELbid8nnPE78MP-AQE9iHE6ztg"
+        }
       },
-      "permissions": [],
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
       "googleServicesFile": "./google-services.json"
     },
     "web": {
@@ -42,6 +55,13 @@
         "expo-updates",
         {
           "username": "mohadoum"
+        }
+      ],
+      [
+        "expo-maps",
+        {
+          "requestLocationPermission": true,
+          "locationPermission": "$(PRODUCT_NAME) nécessite l'accés à votre localisation pour vous afficher la carte des boutiques."
         }
       ]
     ],
