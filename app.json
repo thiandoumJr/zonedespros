@@ -22,7 +22,7 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.zonedespros",
       "config": {
-        "googleMapsApiKey": "AIzaSyCmLkefmELbid8nnPE78MP-AQE9iHE6ztg"
+        "googleMapsApiKey": "AIzaSyBfxKPGDGJQSM3GW43M0IbQBvD-FbWTcSA"
       },
       "infoPlist": {
         "NSLocationWhenInUseUsageDescription": "$(PRODUCT_NAME) nécessite l'accés à votre localisation pour vous afficher la carte des."
@@ -30,7 +30,7 @@
     },
     "android": {
       "package": "com.zonedespros",
-      "versionCode": 9,
+      "versionCode": 13,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#F1F1FB"
@@ -55,13 +55,6 @@
         "expo-updates",
         {
           "username": "mohadoum"
-        }
-      ],
-      [
-        "expo-maps",
-        {
-          "requestLocationPermission": true,
-          "locationPermission": "$(PRODUCT_NAME) nécessite l'accés à votre localisation pour vous afficher la carte des boutiques."
         }
       ]
     ],
