@@ -10,7 +10,7 @@ import {
 import {Picker} from '@react-native-picker/picker';
 import NetInfo from "@react-native-community/netinfo";
 import {Ionicons} from '@expo/vector-icons';
-import { API_SERVER, appMainColor, gray, successStatus, pays, globalImages, green } from "../../../../assets/constants";
+import { API_SERVER, appMainColor, gray, successStatus, pays, globalImages, green, lightAppMainColor } from "../../../../assets/constants";
 import List2 from "../../../components/list/List2";
 import List3 from "../../../components/list/List3";
 import Search from "../../../components/search/Search";
@@ -222,32 +222,32 @@ const MyProScreen = ({ route, navigation }) => {
 
 
   const onShare = async () => {
-    let message = "";
-
-    message += "Télécharges l'app ZoneDesPros. \n\nL'application des Couturiers Pros et Cordonniers Pros. \nApp bou Tailleurs you makk yi ak Oudés you makk yi.\n\n";
-    if (appData && appData.APP_VERSION_IN_STORE 
-      && appData.APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE_LINK && appData.APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE_LINK.trim()) { 
-      message += "=> Play Store: "+ appData.APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE_LINK.trim() + "\n\n";
-    }else{
-      message += "=> Disponible sur Play Store!\n\n";
+        let message = "";
+    
+        message += "Télécharges l'app ZoneDesPros. \n\nL'application des Couturiers Pros et Cordonniers Pros. \nApp bou Tailleurs you makk yi ak Oudés you makk yi.\n\n";
+        if (appData && appData.GOOGLE_PLAY_STORE_LINK && appData.GOOGLE_PLAY_STORE_LINK.trim()) { 
+          message += "=> Play Store: "+ appData.GOOGLE_PLAY_STORE_LINK.trim() + "\n\n";
+        }else{
+          message += "=> Disponible sur Play Store!\n\n";
+        }
+    
+        if (appData && appData.APPLE_STORE_LINK && appData.APPLE_STORE_LINK.trim()) {
+          message += "=> App Store: "+ appData.APPLE_STORE_LINK.trim() + "\n\n";
+        }else{
+          message += "=> Disponible sur App Store!\n\n";
+        }
+    
+        message += "=> Site web : https://www.zonedespros.com \n\n";
+    
+        try {
+          const result = await Share.share({
+            message: message,
+          });
+    
+        } catch (error) {
+          Alert.alert(error.message);
+        }
     }
-
-    if (appData && appData.APP_VERSION_IN_STORE 
-      && appData.APP_VERSION_IN_STORE.APPLE_STORE_LINK && appData.APP_VERSION_IN_STORE.APPLE_STORE_LINK.trim()) {
-      message += "=> App Store: "+ appData.APP_VERSION_IN_STORE.APPLE_STORE_LINK.trim() + "\n\n";
-    }else{
-      message += "=> Disponible sur App Store!\n\n";
-    }
-
-    try {
-      const result = await Share.share({
-        message: message,
-      });
-
-    } catch (error) {
-      Alert.alert(error.message);
-    }
-  }
 
 
 
@@ -259,7 +259,8 @@ const MyProScreen = ({ route, navigation }) => {
 
 
   const tagSearch = async ({endpoint="", listPhoneNumber = [], page = -1, size = 7, filteredProsContacts = []}) => {
-    console.log(API_SERVER + endpoint);
+    //console.log(API_SERVER + endpoint);
+    console.log(listPhoneNumber);
     fetch(API_SERVER + endpoint /* + "&pays=" + activePays.id*/, {
       method: "POST",
       headers: {
@@ -274,7 +275,7 @@ const MyProScreen = ({ route, navigation }) => {
     })
       .then((res) => res.json())
       .then((resJson) => {
-        console.log(resJson); 
+        //console.log(resJson); 
         setData(resJson);
         setUnavailableService(false);
 
@@ -378,17 +379,6 @@ const MyProScreen = ({ route, navigation }) => {
                           transparent={true}
                       >
                           <View style={{...styles.centeredView, backgroundColor: "white"}}>
-                            
-                              <TouchableOpacity onPress={() => {
-                                  setIsProsContactsSelectionModalVisible(false); 
-                                  setHasSearchedProsOnZDP(false);
-                                }}
-                                    style={{...styles.btn, marginBottom: 0, marginVertical: 10}}>
-                                      <Ionicons name='arrow-back' color={appMainColor} size={30} />
-                                      <Text style={{fontWeight: "bold", fontSize:20, color: appMainColor}}>
-                                        {" Retour"}
-                                      </Text>
-                              </TouchableOpacity>
             
                               <ProsContactsSelection isProsContactsSelectionModalVisible={isProsContactsSelectionModalVisible} setIsProsContactsSelectionModalVisible={setIsProsContactsSelectionModalVisible}/>
                                 
@@ -473,7 +463,7 @@ const MyProScreen = ({ route, navigation }) => {
                       onPress = {() => setIsProsContactsSelectionModalVisible(true)}>
                       <Ionicons name='add-circle-outline' color={"black"} size={30} />
                       <Text style={{...styles.btnText, color: "black", fontWeight: "bold"}}>
-                          {" "}Ajouter des pros
+                          {" "}Sélectionner mes Contacts Pros
                       </Text>
                 </TouchableOpacity>
 
@@ -549,7 +539,7 @@ const MyProScreen = ({ route, navigation }) => {
                   </Text>
 
                   <Text style={{...styles.normalText, textAlign: "center", paddingHorizontal: 10}}>
-                    Aucun de vos contacts sélectionnés comme des pros ayant des ateliers ou boutiques, ne connaît l'application ZoneDesPros. {"\n\n"} <Text style={{fontWeight: "bold"}}>Invites-les à rejoindre l'App ZoneDesPros.</Text>
+                    Aucun de vos contacts sélectionnés comme des pros ayant des ateliers ou boutiques, n'a encore publié dans l'application ZoneDesPros. {"\n\n"} <Text style={{fontWeight: "bold"}}>Invites-les à rejoindre l'App ZoneDesPros.</Text>
                   </Text>
 
 
@@ -564,7 +554,7 @@ const MyProScreen = ({ route, navigation }) => {
                       onPress = {() => setIsProsContactsSelectionModalVisible(true)}>
                       <Ionicons name='add-circle-outline' color={"black"} size={30} />
                       <Text style={{...styles.btnText, color: "black", fontWeight: "bold"}}>
-                          {" "}Ajouter des pros
+                          {" "}Sélectionner mes Contacts Pros
                       </Text>
                   </TouchableOpacity>
 
@@ -591,7 +581,7 @@ const MyProScreen = ({ route, navigation }) => {
 
 
             {isProsContactsSelectionModalVisible &&
-                    <View style={{position: "absolute", flex:1, elevation: 2000, zIndex: 2000, backgroundColor: "white"}}>
+                    <View style={{position: "absolute", flex:1, elevation: 2000, zIndex: 2000, backgroundColor: lightAppMainColor}}>
                       <Modal 
                           visible={isProsContactsSelectionModalVisible} 
                           onRequestClose = {() => {
@@ -602,16 +592,6 @@ const MyProScreen = ({ route, navigation }) => {
                           transparent={true}
                       >
                           <View style={{...styles.centeredView, backgroundColor: "white"}}>
-                            
-                              <TouchableOpacity onPress={() => {
-                                        setIsProsContactsSelectionModalVisible(false); 
-                                        setHasSearchedProsOnZDP(false);
-                                      }} style={{...styles.btn, marginBottom: 0, marginVertical: 10}}>
-                                      <Ionicons name='arrow-back' color={appMainColor} size={30} />
-                                      <Text style={{fontWeight: "bold", fontSize:20, color: appMainColor}}>
-                                        {" Retour"}
-                                      </Text>
-                              </TouchableOpacity>
             
                               <ProsContactsSelection isProsContactsSelectionModalVisible={isProsContactsSelectionModalVisible} setIsProsContactsSelectionModalVisible={setIsProsContactsSelectionModalVisible}/>
                                 
@@ -747,6 +727,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    width: "100%"
   },
   containerModal: {
     flexDirection: 'column',

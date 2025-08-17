@@ -76,7 +76,7 @@ const HeaderBoutique = ({ boutique, navigation }) => {
         <Text numberOfLines={2} style={styles.titleBoutique}>
           {boutique.structure ? boutique.structure.nomCommercial : "Boutique ..."}
         </Text>
-        <Text numberOfLines={2} style={styles.smallText}>
+        <Text numberOfLines={2} style={{...styles.smallText}}>
           {boutique.adresse}
         </Text>
         
@@ -157,6 +157,7 @@ const styles = StyleSheet.create({
     fontSize: 23,
     marginBottom: 10,
     marginTop: 20,
+    textAlign: "left"
   },
   image: {
     width: 85, 

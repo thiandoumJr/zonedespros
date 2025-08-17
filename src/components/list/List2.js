@@ -9,7 +9,7 @@ import {
   TouchableOpacity, Alert, Pressable
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { appMainColor } from "../../../assets/constants";
+import { appMainColor, lightAppMainColor } from "../../../assets/constants";
 
 
 // the filter

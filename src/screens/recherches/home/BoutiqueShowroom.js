@@ -23,7 +23,11 @@ import HeaderBoutique from "../../../components/header/HeaderBoutique";
 const BoutiqueShowroom = ({ route, navigation }) => {
     const { boutique } = route.params;
     
+    const [data, setData] = useState(null);
+
     const [models, setModels] = useState([]);
+    const [page, setPage] = useState(0);
+    const [size, setsize] = useState(7);
     
     const [categories, setCategories] = useState([]);
     const [activeCategorie, setActiveCategorie] = useState(null);
@@ -35,8 +39,6 @@ const BoutiqueShowroom = ({ route, navigation }) => {
 
     const [isLoading, setIsLoading] = useState(true);
 
-    const [page, setPage] = useState(0);
-    const [size, setsize] = useState(7);
 
     useEffect(() => {
       if(boutique && boutique.structure && boutique.structure.id) {
@@ -93,7 +95,7 @@ const BoutiqueShowroom = ({ route, navigation }) => {
         })
         .then((res) => res.json())
         .then((resJson) => {
-          console.log(resJson);
+          //console.log(resJson);
           setCategories(resJson);
           setIsLoadingCategories(false);
         })
@@ -106,6 +108,7 @@ const BoutiqueShowroom = ({ route, navigation }) => {
 
     const requestModels = async ({idStructure = 0, idCategorie = 0, ordonnancement = 1, page = -1, size = 7}) => {
         //https://www.zonedespros.com/api/public/modeles/params?structureId=1101&categorieId=1101&page=-1&size=20
+        //console.log(API_SERVER + '/api/public/modeles/params?structureId=' + idStructure + '&categorieId=' + idCategorie + '&ordonnancement=' + ordonnancement + '&page=' + page + '&size=' + size);
         fetch(API_SERVER + '/api/public/modeles/params?structureId=' + idStructure + '&categorieId=' + idCategorie + '&ordonnancement=' + ordonnancement 
           + '&page=' + page + '&size=' + size , {
           method: "GET",
@@ -115,12 +118,14 @@ const BoutiqueShowroom = ({ route, navigation }) => {
         })
         .then((res) => res.json())
         .then((resJson) => {
-          console.log(resJson); 
-          setModels(resJson);
+          //console.log(resJson); 
+          setData(resJson);
+          setModels(resJson?.content);
           setIsLoading(false);
         })
         .catch((error) => {
           console.log(error);
+          setData(null);
           setIsLoading(false);
           setModels(null);
         });
@@ -180,16 +185,21 @@ const BoutiqueShowroom = ({ route, navigation }) => {
                 <Text style={{...styles.h5, textAlign: "left"}}>{item && item.categorie && item.categorie.nom} {"/"} {item.nom}</Text>
                 
                 <View style={{ flexDirection: 'column', backgroundColor: appMainColor, borderRadius: 50, padding: 10, marginTop: 20 }}>
-                  <Text style={styles.normalText}>
-                    <Text style={{...styles.normalText, fontWeight: "800"}}>
-                      {item.prixSansAchatTissuTTC} {(boutique && boutique.structure && boutique.structure.pays && 
-                      boutique.structure.pays.monnaie && boutique.structure.pays.monnaie.symbole) || "Fcfa"}</Text> (sans tissu)
-                  </Text>
-                  <Text style={styles.normalText}>
-                    <Text style={{...styles.normalText, fontWeight: "800"}}>
-                      {item.prixAvecAchatTissuTTC} {(boutique && boutique.structure && boutique.structure.pays && 
-                      boutique.structure.pays.monnaie && boutique.structure.pays.monnaie.symbole) || "Fcfa"}</Text> (avec tissu)
-                  </Text>
+                  {item.prixSansAchatTissuTTC &&
+                    <Text style={styles.normalText}>
+                      <Text style={{...styles.normalText, fontWeight: "800"}}>
+                        {item.prixSansAchatTissuTTC} {(boutique && boutique.structure && boutique.structure.pays && 
+                        boutique.structure.pays.monnaie && boutique.structure.pays.monnaie.symbole) || "Fcfa"}</Text> (sans tissu)
+                    </Text>
+                  }
+
+                  {item.prixAvecAchatTissuTTC &&
+                    <Text style={styles.normalText}>
+                      <Text style={{...styles.normalText, fontWeight: "800"}}>
+                        {item.prixAvecAchatTissuTTC} {(boutique && boutique.structure && boutique.structure.pays && 
+                        boutique.structure.pays.monnaie && boutique.structure.pays.monnaie.symbole) || "Fcfa"}</Text> (avec tissu)
+                    </Text>
+                  }
                 </View>
               </View>
           </View>
@@ -202,7 +212,7 @@ const BoutiqueShowroom = ({ route, navigation }) => {
           <HeaderBoutique boutique={boutique} navigation={navigation} />
           <View style={{ flex: 1, flexDirection: "column", marginTop: 20, alignItems: "center"}}>
               {isLoadingCategories ? (
-                  <ActivityIndicator style={{ alignSelf: 'center', marginTop: 20 }} />
+                  <ActivityIndicator style={{ alignSelf: 'center', marginTop: 20 }} size={35} color={"black"}/>
               ) : (categories && categories.length > 0 && 
                     <FlatList
                         data={[{id: 0, nom: "Tout"}, ...categories]}
@@ -218,7 +228,7 @@ const BoutiqueShowroom = ({ route, navigation }) => {
               }
 
               {isLoading ? (
-                  <ActivityIndicator style={{ alignSelf: 'center', marginTop: 20 }} />
+                  <ActivityIndicator style={{ alignSelf: 'center', marginTop: 20 }} size={35} color={"black"}/>
               ) : (models && models.length > 0 ?
                     <FlatList
                         data={models}
@@ -235,9 +245,9 @@ const BoutiqueShowroom = ({ route, navigation }) => {
                     </View>
               )}
 
-
+              {(!isLoading) &&
               <View style={styles.pagination}>
-                  {page>0 ? 
+                  {!(data?.first) ? 
                     <TouchableOpacity onPress={() => {
                       setIsLoading(true); 
                       requestModels({
@@ -252,7 +262,7 @@ const BoutiqueShowroom = ({ route, navigation }) => {
                     </TouchableOpacity> : <View></View>}
 
 
-                  {(models && (models.length == size)) ?
+                  {!(data?.last)  ?
                     <TouchableOpacity onPress={() => {
                       setIsLoading(true); 
                       requestModels({
@@ -266,6 +276,7 @@ const BoutiqueShowroom = ({ route, navigation }) => {
                       <Text style={{color: appMainColor}}>Suivant </Text><Ionicons name='chevron-forward-outline' color={appMainColor} size={20}/>
                     </TouchableOpacity> : <View></View>}
               </View>
+              }
 
           </View>
 

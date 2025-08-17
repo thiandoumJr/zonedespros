@@ -84,34 +84,32 @@ const SearchScreen = ({ route, navigation }) => {
 
 
   const onShare = async () => {
-    let message = "";
-
-    message += "Télécharges l'app ZoneDesPros. \n\nL'application des Couturiers Pros et Cordonniers Pros. \nApp bou Tailleurs you makk yi ak Oudés you makk yi.\n\n";
-    if (appData && appData.APP_VERSION_IN_STORE 
-      && appData.APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE_LINK && appData.APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE_LINK.trim()) { 
-      message += "=> Play Store: "+ appData.APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE_LINK.trim() + "\n\n";
-    }else{
-      message += "=> Disponible sur Play Store!\n\n";
+        let message = "";
+    
+        message += "Télécharges l'app ZoneDesPros. \n\nL'application des Couturiers Pros et Cordonniers Pros. \nApp bou Tailleurs you makk yi ak Oudés you makk yi.\n\n";
+        if (appData && appData.GOOGLE_PLAY_STORE_LINK && appData.GOOGLE_PLAY_STORE_LINK.trim()) { 
+          message += "=> Play Store: "+ appData.GOOGLE_PLAY_STORE_LINK.trim() + "\n\n";
+        }else{
+          message += "=> Disponible sur Play Store!\n\n";
+        }
+    
+        if (appData && appData.APPLE_STORE_LINK && appData.APPLE_STORE_LINK.trim()) {
+          message += "=> App Store: "+ appData.APPLE_STORE_LINK.trim() + "\n\n";
+        }else{
+          message += "=> Disponible sur App Store!\n\n";
+        }
+    
+        message += "=> Site web : https://www.zonedespros.com \n\n";
+    
+        try {
+          const result = await Share.share({
+            message: message,
+          });
+    
+        } catch (error) {
+          Alert.alert(error.message);
+        }
     }
-
-    if (appData && appData.APP_VERSION_IN_STORE 
-      && appData.APP_VERSION_IN_STORE.APPLE_STORE_LINK && appData.APP_VERSION_IN_STORE.APPLE_STORE_LINK.trim()) {
-      message += "=> App Store: "+ appData.APP_VERSION_IN_STORE.APPLE_STORE_LINK.trim() + "\n\n";
-    }else{
-      message += "=> Disponible sur App Store!\n\n";
-    }
-
-    message += "=> Site web : https://www.zonedespros.com \n\n";
-
-    try {
-      const result = await Share.share({
-        message: message,
-      });
-
-    } catch (error) {
-      Alert.alert(error.message);
-    }
-  }
 
 
 

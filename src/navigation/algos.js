@@ -1,3 +1,81 @@
+export const orderNfirstMinInArrayAndReturnThem = (list, n) => {
+  // ordonnons et retournons les n plus petit elements de la liste
+
+  if(n <= 0 || (!Array.isArray(list)) || list.length == 0) {
+    return null;
+  }
+
+  listCopy = [...list];
+
+  if (n > listCopy.length) {
+    n = listCopy.length;
+  }
+
+  let result = [];
+
+  for (let i=0; i < n; i++) {
+    let minIndex = i;
+    for(let j=i; j < listCopy.length; j++){
+      if (listCopy[minIndex] > listCopy[j]) {
+        minIndex = j;
+      }
+    }
+
+    result.push(listCopy[minIndex]);
+
+    let ech = listCopy[i];
+    listCopy[i] = listCopy[minIndex];
+    listCopy[minIndex] = ech;
+  }
+
+  console.log("ezpppppoooooooooooo");
+  console.log(list);
+  console.log(listCopy);
+  console.log(result);
+
+  return result;
+}
+
+
+export const orderNfirstMaxInArrayAndReturnThem = (list, n) => {
+  // ordonnons et retournons les n grands petit elements de la liste
+
+  if(n <= 0 || (!Array.isArray(list)) || list.length == 0) {
+    return null;
+  }
+
+  listCopy = [...list];
+
+  if (n > listCopy.length) {
+    n = listCopy.length;
+  }
+
+  let result = [];
+
+
+  for (let i=0; i < n; i++) {
+    let maxIndex = i;
+    for(let j=i; j < listCopy.length; j++){
+      if (listCopy[maxIndex] < listCopy[j]) {
+        maxIndex = j;
+      }
+    }
+    result.push(listCopy[maxIndex]);
+
+    let ech = listCopy[i];
+    listCopy[i] = listCopy[maxIndex];
+    listCopy[maxIndex] = ech;
+  }
+
+  console.log("ezpppppoooooooooooo");
+  console.log(list);
+  console.log(listCopy);
+  console.log(result);
+
+  return result;
+}
+
+
 export const diffMoisFromNow = (date)  => {
     let now = new Date().getTime();
     date = new Date(date).getTime();

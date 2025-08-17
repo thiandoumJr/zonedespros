@@ -5,7 +5,7 @@ import {Ionicons} from '@expo/vector-icons';
 import * as WebBrowser from 'expo-web-browser';
 import * as Linking from 'expo-linking';
 import { AuthContext } from "../../../navigation";
-import { appMainColor } from "../../../../assets/constants";
+import { appMainColor, lightAppMainColor } from "../../../../assets/constants";
 
 /* <> </> */
 const AutreScreen = ({navigation}) => {
@@ -13,35 +13,32 @@ const AutreScreen = ({navigation}) => {
     const {userData, setUserData, appData, setAppData} = useContext(AuthContext);
 
     const onShare = async () => {
-        let message = "";
-    
-        message += "Télécharges l'app ZoneDesPros. \n\nL'application des Couturiers Pros et Cordonniers Pros. \nApp bou Tailleurs you makk yi ak Oudés you makk yi.\n\n";
-        if (appData && appData.APP_VERSION_IN_STORE 
-          && appData.APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE_LINK && appData.APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE_LINK.trim()) { 
-          message += "=> Play Store: "+ appData.APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE_LINK.trim() + "\n\n";
-        }else{
-          message += "=> Disponible sur Play Store!\n\n";
-        }
-    
-        if (appData && appData.APP_VERSION_IN_STORE 
-          && appData.APP_VERSION_IN_STORE.APPLE_STORE_LINK && appData.APP_VERSION_IN_STORE.APPLE_STORE_LINK.trim()) {
-          message += "=> App Store: "+ appData.APP_VERSION_IN_STORE.APPLE_STORE_LINK.trim() + "\n\n";
-        }else{
-          message += "=> Disponible sur App Store!\n\n";
-        }
-    
-        message += "=> Site web : https://www.zonedespros.com \n\n";
-    
-        try {
-          const result = await Share.share({
-            message: message,
-          });
-    
-        } catch (error) {
-          Alert.alert(error.message);
-        }
+          let message = "";
+      
+          message += "Télécharges l'app ZoneDesPros. \n\nL'application des Couturiers Pros et Cordonniers Pros. \nApp bou Tailleurs you makk yi ak Oudés you makk yi.\n\n";
+          if (appData && appData.GOOGLE_PLAY_STORE_LINK && appData.GOOGLE_PLAY_STORE_LINK.trim()) { 
+            message += "=> Play Store: "+ appData.GOOGLE_PLAY_STORE_LINK.trim() + "\n\n";
+          }else{
+            message += "=> Disponible sur Play Store!\n\n";
+          }
+      
+          if (appData && appData.APPLE_STORE_LINK && appData.APPLE_STORE_LINK.trim()) {
+            message += "=> App Store: "+ appData.APPLE_STORE_LINK.trim() + "\n\n";
+          }else{
+            message += "=> Disponible sur App Store!\n\n";
+          }
+      
+          message += "=> Site web : https://www.zonedespros.com \n\n";
+      
+          try {
+            const result = await Share.share({
+              message: message,
+            });
+      
+          } catch (error) {
+            Alert.alert(error.message);
+          }
       }
-    
     
     
       const  handleRedirectToUrl = async (url) => {
@@ -61,7 +58,7 @@ const AutreScreen = ({navigation}) => {
             <View style={{flex: 1, backgroundColor: "white"}}>
                 <ScrollView>
                     <TouchableOpacity style={{...styles.item, flexDirection: "column", alignItems: "flex-start", justifyContent: "flex-end"
-                      , backgroundColor: appMainColor
+                      , backgroundColor: lightAppMainColor
                     }} 
                       onPress={() => handleRedirectToUrl("https://www.zonedespros.com")}>
                         <View style={{flexDirection: "row", width: "100%", alignItems: "center"}}>
@@ -73,7 +70,7 @@ const AutreScreen = ({navigation}) => {
                     </TouchableOpacity>
 
                     <TouchableOpacity style={{...styles.item, flexDirection: "column", alignItems: "flex-start", justifyContent: "flex-end"
-                      , backgroundColor: appMainColor
+                      , backgroundColor: lightAppMainColor
                     }} 
                       onPress={() => onShare()}>
                         <View style={{flexDirection: "row", width: "100%", alignItems: "center"}}>

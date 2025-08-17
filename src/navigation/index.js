@@ -8,7 +8,7 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { React, useEffect, useState, createContext, useRef } from "react";
-import { View, Text, Alert, StyleSheet, Platform} from "react-native";
+import { View, Text, Alert, StyleSheet, Platform, Modal, TouchableOpacity} from "react-native";
 import { getUserData, saveUser } from "./UserData";
 import SearchScreen from "../screens/recherches/home/SearchSreen";
 import BoutiqueShowroom from '../screens/recherches/home/BoutiqueShowroom';
@@ -121,7 +121,7 @@ const Navigation = () => {
   };
 
   const requestAppData = () => {
-    fetch(API_SERVER + "/api/public/app-data", {
+    fetch(API_SERVER + "/api/public/app-data/", {
         headers: {
             "Content-Type": "application/json"
         }
@@ -135,14 +135,14 @@ const Navigation = () => {
           setAppData(resJson);
 
           //Existe-il une demande de mise à jour prioritaire?
-          if (resJson.APP_VERSION_IN_STORE &&
-            (((Platform.OS == 'android') && APP_VERSION_IN_STORE && resJson.APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE_LINK && APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE 
-            && resJson.APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE_LINK.trim() && APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE.trim() && (resJson.APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE_LINK.trim().toLowerCase() != APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE.trim().toLowerCase())))){
+          if (resJson &&
+            (((Platform.OS == 'android') && APP_VERSION_IN_STORE && resJson.GOOGLE_PLAY_STORE && APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE 
+            && resJson.GOOGLE_PLAY_STORE.trim() && APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE.trim() && (resJson.GOOGLE_PLAY_STORE.trim().toLowerCase() != APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE.trim().toLowerCase())))){
             //Si Oui
             setIsUpdateAppModalVisible(true);
-          } else if (resJson.APP_VERSION_IN_STORE &&
-            (((Platform.OS == 'ios') && APP_VERSION_IN_STORE && resJson.APP_VERSION_IN_STORE.APPLE_STORE_LINK && APP_VERSION_IN_STORE.APPLE_STORE 
-            && resJson.APP_VERSION_IN_STORE.APPLE_STORE_LINK.trim() && APP_VERSION_IN_STORE.APPLE_STORE.trim() && (resJson.APP_VERSION_IN_STORE.APPLE_STORE_LINK.trim().toLowerCase() != APP_VERSION_IN_STORE.APPLE_STORE.trim().toLowerCase())))){
+          } else if (resJson &&
+            (((Platform.OS == 'ios') && APP_VERSION_IN_STORE && resJson.APPLE_STORE && APP_VERSION_IN_STORE.APPLE_STORE 
+            && resJson.APPLE_STORE.trim() && APP_VERSION_IN_STORE.APPLE_STORE.trim() && (resJson.APPLE_STORE.trim().toLowerCase() != APP_VERSION_IN_STORE.APPLE_STORE.trim().toLowerCase())))){
             //Si Oui
             setIsUpdateAppModalVisible(true);
           }
@@ -286,7 +286,7 @@ const Navigation = () => {
                 <Modal 
                   visible={isUpdateAppModalVisible} 
                   onRequestClose = {() => {
-                    if(appData && appData.APP_VERSION_IN_STORE && appData.APP_VERSION_IN_STORE.FORCE_UPDATE){
+                    if(appData && appData.FORCE_UPDATE){
                       ;//no action
                     }else{
                       setIsUpdateAppModalVisible(false);
@@ -308,7 +308,7 @@ const Navigation = () => {
                       </View>
                       
                       <TouchableOpacity onPress={() => {
-                        if(appData && appData.APP_VERSION_IN_STORE && appData.APP_VERSION_IN_STORE.FORCE_UPDATE){
+                        if(appData && appData.FORCE_UPDATE){
                           ;//no action
                         }else{
                           setIsUpdateAppModalVisible(false);
@@ -328,12 +328,10 @@ const Navigation = () => {
                             console.log('Good boy!');
                             setIsUpdateAppModalVisible(false);
 
-                            if ((Platform.OS == "android") && appData && appData.APP_VERSION_IN_STORE 
-                            && appData.APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE_LINK && appData.APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE_LINK.trim()) {
-                              Linking.openURL(appData.APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE_LINK.trim());
-                            } else if ((Platform.OS == "ios") && appData && appData.APP_VERSION_IN_STORE 
-                            && appData.APP_VERSION_IN_STORE.APPLE_STORE_LINK && appData.APP_VERSION_IN_STORE.APPLE_STORE_LINK.trim()) {
-                              Linking.openURL(appData.APP_VERSION_IN_STORE.APPLE_STORE_LINK.trim());
+                            if ((Platform.OS == "android") && appData && appData.GOOGLE_PLAY_STORE_LINK && appData.GOOGLE_PLAY_STORE_LINK.trim()) {
+                              Linking.openURL(appData.GOOGLE_PLAY_STORE_LINK.trim());
+                            } else if ((Platform.OS == "ios") && appData && appData.APPLE_STORE_LINK && appData.APPLE_STORE_LINK.trim()) {
+                              Linking.openURL(appData.APPLE_STORE_LINK.trim());
                             }
 
                           }}

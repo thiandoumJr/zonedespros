@@ -3,8 +3,8 @@ import { Platform } from 'react-native'
 export const API_SERVER = "https://www.zonedespros.com" //"http://192.168.1.9:8000"
 //WARNING DO NOT TOUCH! CRITICAL DATA!
 export const APP_VERSION_IN_STORE = {
-  'APPLE_STORE': '24-03-2025', 
-  'GOOGLE_PLAY_STORE': '24-03-2025'
+  'APPLE_STORE': '16-08-2025', 
+  'GOOGLE_PLAY_STORE': '16-08-2025'
 }
 
 export const appMainColor = (Platform.OS == "ios") ? 'rgba(230, 155, 153, 1)' : 'rgba(248, 169, 164, 1)' //"#4DD4FF"
@@ -18,6 +18,8 @@ export const green = (Platform.OS == "ios") ? 'rgba(50, 200, 40, 1)' : 'rgba(64,
 export const scrCamera = "camera"
 export const expoCamera = 1
 export const personalCamera = 2
+
+export const googleMapsAPIKey = "AIzaSyAxdG6syxDqmvOBHGbtAY67MkYEJdv8OT0"
 
 export const compressImageQuality = 0.7 //[0-1]
 
@@ -34,6 +36,7 @@ export const globalImages = [{id: "couture-1", image: require("../assets/images/
   , {id: "chaussure-2", image: require('../assets/images/chaussure-2.jpg')}
   , {id: "montre-1", image: require('../assets/images/montre-1.jpg')}
   , {id: "montre-2", image: require('../assets/images/montre-2.jpg')}
+  , {id: "default-logo", image: require('../assets/boutique-ouvert.png')}
 ]
 
 

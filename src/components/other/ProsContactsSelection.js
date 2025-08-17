@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useContext } from 'react';
 import { View, Text, FlatList, TouchableOpacity, StyleSheet, PermissionsAndroid, Platform, Alert, ActivityIndicator, TextInput, Image } from 'react-native';
-import { appMainColor, gray } from '../../../assets/constants';
+import { appMainColor, gray, lightAppMainColor } from '../../../assets/constants';
 import { Ionicons } from '@expo/vector-icons';
 import { AuthContext } from '../../navigation';
 import { loadContacts, initDb, loadSelectedProsFromDb, insertContactOnDb, deleteContactOnDb } from '../../navigation/DatabaseInteraction';
@@ -145,10 +145,25 @@ export const ProsContactsSelection = ({isProsContactsSelectionModalVisible, setI
 
     return (
             <View style={styles.container}>
-                <View style={{flexDirection: "column"}}>
-                    <View style={{backgroundColor: "white", paddingTop: 30, paddingBottom: 20, borderBottomWidth: 2}}>
-                        <Text style={{...styles.header2, textAlign: "left", paddingLeft: 20}}>Selectionnes tes contacts Pros:</Text>
-                        <Text style={{...styles.header4}}>tailleurs, ateliers, boutiquiers, horlogiers</Text>
+                <View style={{flexDirection: "column", width: "100%", height: "100%"}}>
+                    <View style={{flexDirection: "column", backgroundColor: lightAppMainColor}}>
+                        <TouchableOpacity onPress={() => {
+                                setIsProsContactsSelectionModalVisible(false); 
+                                setHasSearchedProsOnZDP(false);
+                                }} style={{...styles.btn, marginBottom: 0, marginVertical: 10}}>
+                                <Ionicons name='arrow-back' color={appMainColor} size={30} />
+                                <Text style={{fontWeight: "bold", fontSize:20, color: appMainColor}}>
+                                {" Retour"}
+                                </Text>
+                        </TouchableOpacity>
+                                                    
+                        <View style={{paddingTop: 30, paddingBottom: 20, borderBottomWidth: 2}}>
+                            <View style={{flexDirection: "row", justifyContent: "flex-start", alignItems: "center"}}>
+                                <Ionicons name='people-circle' color="black" size={50} />
+                                <Text style={{...styles.header2, paddingLeft: 10}}>Selectionnes tes contacts Pros:</Text>
+                            </View>
+                            <Text style={{...styles.header4}}>tailleurs, ateliers, boutiquiers, horlogiers</Text>
+                        </View>
                     </View>
 
                     {isSearchInputVisible &&
@@ -171,7 +186,7 @@ export const ProsContactsSelection = ({isProsContactsSelectionModalVisible, setI
                                 <View style={{height: 70, width: "100%", backgroundColor: "white"}}></View> : null)}
                     />
 
-                    <View style = {{ width: "100%", height: 70 , bottom: 0, backgroundColor: "white"
+                    <View style = {{ width: "100%", height: 70 , bottom: 0, backgroundColor: lightAppMainColor
                         , flexDirection: "row", justifyContent: "space-around", alignItems: "center", borderTopWidth: 2}}>
                         <TouchableOpacity style = {styles.floatingButton} onPress = {() => {
                             if(isSearchInputVisible) {
@@ -217,6 +232,8 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: 'white',
+        width: "100%",
+        height: "100%"
     },
     header: {
         fontSize: 24,
@@ -309,7 +326,25 @@ const styles = StyleSheet.create({
         marginVertical: 10,
         alignSelf: "center",
         fontSize: 18
-    }
+    },
+    btn:{
+        flexDirection: "row",
+        justifyContent: 'center',
+        alignItems: 'center',
+        alignSelf: "center",
+        paddingHorizontal: 10,
+        paddingVertical: 5,
+        borderRadius: 10,
+        borderColor: 'black',
+        borderWidth: 1,
+        backgroundColor: 'black',
+        marginTop: 40,
+        marginBottom: 20
+    },
+    btnText:{
+        fontSize: 18,
+        color: appMainColor
+    },
 });
 
 
