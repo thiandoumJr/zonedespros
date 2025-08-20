@@ -8,7 +8,7 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { React, useEffect, useState, createContext, useRef } from "react";
-import { View, Text, Alert, StyleSheet, Platform, Modal, TouchableOpacity} from "react-native";
+import { View, Text, Alert, StyleSheet, Platform, Modal, TouchableOpacity, Image} from "react-native";
 import { getUserData, saveUser } from "./UserData";
 import SearchScreen from "../screens/recherches/home/SearchSreen";
 import BoutiqueShowroom from '../screens/recherches/home/BoutiqueShowroom';
@@ -91,6 +91,8 @@ const Navigation = () => {
 
   const [isUpdateAppModalVisible, setIsUpdateAppModalVisible] = useState(false);
 
+  const [isAskingAutorisationModalVisible, setIsAskingAutorisationModalVisible] = useState(false);
+
   const [preferredBoutiques, setPreferredBoutiques] = useState([]);
 
   const [isWhereToGoDetermined, setIsWhereToGoDetermined ] = useState(false);
@@ -161,11 +163,23 @@ const Navigation = () => {
   }
 
 
+  const CheckContactsPermission = async () => {
+    const { status } = await Contacts.getPermissionsAsync();
+    
+    console.log('Permission status:', status);
+    // Possible values: 'granted', 'denied', 'undetermined'
+    
+    return status;
+  };
+
+
   const loadingContactsConfiguration = () => {
           (async () => {
               
               const { status } = await Contacts.requestPermissionsAsync();
               if (status === 'granted') {
+                  setIsAskingAutorisationModalVisible(false);
+
                   loadContacts().then((lc) => {
                       //console.log(lc);
   
@@ -176,10 +190,10 @@ const Navigation = () => {
                   
                       setSelectedPros(loadSelectedProsFromDb()); // Load existing pros on startup
                   })
-                  .catch((error) => Alert.alert('Contacts Inaccessibles', 'Donnes les permissions pour accéder à tes contacts et les afficher pour toi.'));
+                  .catch((error) => Alert.alert('Contacts Inaccessibles', "Pour sélectionner tes Contacts Pros, vas dans paramétres ou réglages de ton téléphone pour donner les permissions d'accéder à tes contacts."));
   
               } else {
-                  Alert.alert('Contacts Inaccessibles', 'Donnes les permissions pour accéder à tes contacts et les afficher pour toi.');
+                  Alert.alert('Contacts Inaccessibles', "Pour sélectionner tes Contacts Pros, vas dans paramétres ou réglages de ton téléphone pour donner les permissions d'accéder à tes contacts.");
                   setIsLoadingMyProScreen(false);
               }
   
@@ -193,7 +207,18 @@ const Navigation = () => {
 
 
   useEffect(() => {
-    loadingContactsConfiguration();
+
+    CheckContactsPermission()
+    .then((status) => {
+      if(status == Contacts.PermissionStatus.GRANTED){
+        loadingContactsConfiguration();
+      }else{
+        setIsAskingAutorisationModalVisible(true);
+      }
+    })
+    .catch((error) => {
+      loadingContactsConfiguration();
+    })
 
     requestAppData();
   }, []);
@@ -280,6 +305,74 @@ const Navigation = () => {
 
 
 
+          {isAskingAutorisationModalVisible &&
+              
+              <View style={{position: "absolute", flex:1, elevation: 1000, zIndex: 1000, backgroundColor: "rgba(0,0,0,0.3)"}}>
+                <Modal 
+                  visible={isAskingAutorisationModalVisible} 
+                  onRequestClose = {() => {
+                    setIsAskingAutorisationModalVisible(false);
+                  }}
+                  animationType="slide"
+                  transparent={true}
+                >
+                <View style={{...styles.centeredView, backgroundColor: "rgba(0,0,0,0.3)"}}>
+                  <View style={styles.container}>
+      
+                    <View style={{flexDirection: "row", justifyContent: "space-between", alignItems: "center"}}>
+                      <View style={{flexDirection: "row", alignItems: "center"}}>
+                        <Ionicons name='people-circle-outline' color={appMainColor} size={40} />
+                        <Text style={{fontSize:18, fontWeight: "bold",}}>
+                          {" Sélectionnes tes Contacts Pros"}
+                        </Text>
+                      </View>
+                      
+                      <TouchableOpacity onPress={() => {
+                        setIsAskingAutorisationModalVisible(false);
+                      }} style={{justifyContent: "center", alignItems: "center", padding: 10}}>
+                          <Ionicons name='close-outline' color='red' size={40} />
+                      </TouchableOpacity>
+                    </View>
+                    <View style={{flexDirection: "column", justifyContent: "center", alignItems: "center"}}>
+                      <Image
+                        style={{ width: 100, height: 100, borderRadius: 50 }}
+                        source={require("../../assets/images/shop-open.png")}
+                        resizeMode="contain"
+                      />
+                      <Text style={{marginTop:10, fontSize:18, textAlign: "center"}}>
+                        Pour te permettre de visiter les boutiques et ateliers de tes tailleurs préférés, ZoneDesPros a besoin de te lister tes contacts. Donnes-lui l’autorisation.
+                      </Text>
+                    </View>
+                    <View style={{flexDirection: "column", justifyContent: "center", alignItems: "center"}}>
+                      <TouchableOpacity
+                          onPress={() => {
+                            loadingContactsConfiguration();
+                          }}
+                          style={{...styles.btn, backgroundColor: appMainColor}}
+                      >
+                        <Text style={styles.btnText}>
+                          Autoriser à me lister
+                        </Text>
+                      </TouchableOpacity>
+                      <TouchableOpacity
+                          onPress={() => {
+                            setIsAskingAutorisationModalVisible(false);
+                          }}
+                          style={{padding: 2}}
+                      >
+                        <Text style={{fontSize: 16, textDecorationLine: 'underline', color: 'gray'}}>
+                          Ne pas autoriser
+                        </Text>
+                      </TouchableOpacity>
+                    </View>
+                  </View>
+                </View>
+                </Modal>
+              </View>
+          }
+
+
+
           {isUpdateAppModalVisible &&
               
               <View style={{position: "absolute", flex:1, elevation: 1000, zIndex: 1000, backgroundColor: "rgba(0,0,0,0.3)"}}>
@@ -298,7 +391,7 @@ const Navigation = () => {
                 <View style={{...styles.centeredView, backgroundColor: "rgba(0,0,0,0.3)"}}>
                   <View style={styles.container}>
       
-                    <View style={{flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: 5}}>
+                    <View style={{flexDirection: "row", justifyContent: "space-between", alignItems: "center"}}>
                       <View style={{flexDirection: "row", alignItems: "center"}}>
                         {(Platform.OS == 'android') && <Ionicons name='logo-google-playstore' color='green' size={30} />}
                         {(Platform.OS == 'ios') && <Ionicons name='logo-apple-appstore' color='green' size={30} />}
@@ -369,6 +462,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     marginHorizontal: '3%',
     paddingHorizontal: '2%',
+    paddingVertical: 10,
     borderWidth: 1,
   },
   btn:{

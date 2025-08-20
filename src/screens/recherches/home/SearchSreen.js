@@ -15,7 +15,7 @@ const SearchScreen = ({ route, navigation }) => {
   
   const [location, setLocation] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [errorMsg, setErrorMsg] = useState(null);
+  const [errorLocation, setErrorLocation] = useState(false);
   const defaultLogoUri = Image.resolveAssetSource(require('../../../../assets/boutique-ouvert.png')).uri;
 
 
@@ -271,7 +271,7 @@ const SearchScreen = ({ route, navigation }) => {
       let { status } = await Location.requestForegroundPermissionsAsync();
       
       if (status !== 'granted') {
-        setErrorMsg('Permission to access location was denied');
+        setErrorLocation(true);
         setLoading(false);
         return;
       }
@@ -289,7 +289,7 @@ const SearchScreen = ({ route, navigation }) => {
 
     } catch (error) {
       console.error('Error getting location:', error);
-      setErrorMsg('Error getting current location');
+      setErrorLocation(true);
       setLoading(false);
     }
   };
@@ -372,10 +372,42 @@ const SearchScreen = ({ route, navigation }) => {
     );
   }
 
-  if (errorMsg) {
+  if (errorLocation) {
     return (
-      <View style={styles.errorContainer}>
-        <Text style={styles.errorText}>{errorMsg}</Text>
+      <View style={styles.container}>
+        <View style={{flexDirection: "row", alignItems: "center", justifyContent: "space-between"
+          , backgroundColor: appMainColor, paddingHorizontal: 10, paddingVertical: 10}}>
+          <View style={{flexDirection: "row", alignItems: "center", justifyContent: "flex-start"}}>
+              <Ionicons name='earth-outline' color="black" size={40} style={{marginLeft: 15}}/>
+              <Text style={styles.title}>Découvrir</Text>
+          </View>
+          <TouchableOpacity style={{padding: 5, justifyContent: "center", alignItems: "center"}} onPress={() => handleRedirectToUrl("https://www.zonedespros.com")}>
+              <Text style={{fontSize: 15, color: "black", textDecorationLine: "underline", fontStyle: 'italic'}}>Rejoindre ZoneDesPros</Text>
+          </TouchableOpacity>
+        </View>
+   
+        <View style={{flex: 1, flexDirection: "column", justifyContent: "center", alignItems: "center"}}>
+          <Image
+            style={{ width: 100, height: 100, borderRadius: 50 }}
+            source={require("../../../../assets/images/shop-open.png")}
+            resizeMode="contain"
+          />
+          <Text style={{marginTop:10, fontSize:18, textAlign: "center", paddingHorizontal: 5}}>
+            Pour te permettre de visiter les boutiques et ateliers dans ta zone, ZoneDesPros a besoin de ta position. Donnes-lui l’autorisation.
+          </Text>
+          <TouchableOpacity
+              onPress={() => {
+                setErrorLocation(false);
+                setLoading(true);
+                getCurrentLocation();
+              }}
+              style={{...styles.btn, backgroundColor: appMainColor}}
+          >
+            <Text style={styles.btnText}>
+              Autoriser ma position
+            </Text>
+          </TouchableOpacity>
+        </View>
       </View>
     );
   }
@@ -957,18 +989,26 @@ const SearchScreen = ({ route, navigation }) => {
                         </TouchableOpacity>
                     </View>
 
-                    <Text style={{fontSize: 18, fontWeight: '400', textAlign: "center", paddingHorizontal: 10, paddingVertical: 10}}>
-                      Tu veux voir sur la carte et visiter les boutiques de tes tailleurs préférés ou tes vendeurs de Chaussures ou Montres préférés?
-                       {"\n"} Invites-les à ouvrir leurs boutiques dans ZoneDesPros.
-                    </Text>
-                    
-                    <TouchableOpacity style={{...styles.btn, marginTop: 10, backgroundColor: appMainColor}}
-                          onPress = {() => onShare()}>
-                          <Ionicons name='chatbubbles-outline' color={"black"} size={30} />
-                          <Text style={{...styles.btnText, color: "black", fontWeight: "bold"}}>
-                              {" "}Inviter mes Contacts Pros
-                          </Text>
-                    </TouchableOpacity>
+                    <View style={{flex: 1, flexDirection: "column", justifyContent: "center", alignItems: "center"}}>
+                      <Image
+                        style={{ width: 100, height: 100, borderRadius: 50 }}
+                        source={require("../../../../assets/images/shop-open.png")}
+                        resizeMode="contain"
+                      />
+   
+                      <Text style={{fontSize: 18, fontWeight: '400', textAlign: "center", paddingHorizontal: 10, paddingVertical: 10}}>
+                        Tu veux voir tes ateliers ou boutiques préférés sur la carte?
+                        {"\n\n"} Invites-les à ouvrir leurs boutiques dans ZoneDesPros.
+                      </Text>
+                      
+                      <TouchableOpacity style={{...styles.btn, marginTop: 10, backgroundColor: appMainColor}}
+                            onPress = {() => onShare()}>
+                            <Ionicons name='chatbubbles-outline' color={"black"} size={30} />
+                            <Text style={{...styles.btnText, color: "black", fontWeight: "bold"}}>
+                                {" "}Inviter mes Contacts Pros
+                            </Text>
+                      </TouchableOpacity>
+                    </View>
                 </ScrollView>
                   </View>
               </View>

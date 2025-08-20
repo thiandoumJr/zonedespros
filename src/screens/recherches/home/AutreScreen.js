@@ -84,8 +84,7 @@ const AutreScreen = ({navigation}) => {
                     
                     
                     {/*{
-                    (((Platform.OS == 'android') && appData && appData.APP_VERSION_IN_STORE 
-                        && appData.APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE_LINK && APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE && appVersion.GOOGLE_PLAY_STORE.trim() && APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE.trim() && (appVersion.GOOGLE_PLAY_STORE.trim().toLowerCase() != APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE.trim().toLowerCase()))) ?
+                    (((Platform.OS == 'android') && appData && appData.GOOGLE_PLAY_STORE_LINK && APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE && appVersion.GOOGLE_PLAY_STORE.trim() && APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE.trim() && (appVersion.GOOGLE_PLAY_STORE.trim().toLowerCase() != APP_VERSION_IN_STORE.GOOGLE_PLAY_STORE.trim().toLowerCase()))) ?
                     (<TouchableOpacity style={{...styles.item, backgroundColor: backgroundColorOnBackgroundImage}} onPress={()=>{setToLoad(<Loading callback={() => redirectToStore('android')}/>); setIsLoading2(true);}}>
                         <Ionicons name="logo-google-playstore" color={fontColorOnBackgroundColor} size={35} style={styles.contentItemLeft}/>
                         <Text style={{...styles.text, color: fontColorOnBackgroundColor}}> Télécharger la nouvelle version de l'app </Text>

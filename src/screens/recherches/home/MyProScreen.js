@@ -260,7 +260,7 @@ const MyProScreen = ({ route, navigation }) => {
 
   const tagSearch = async ({endpoint="", listPhoneNumber = [], page = -1, size = 7, filteredProsContacts = []}) => {
     //console.log(API_SERVER + endpoint);
-    console.log(listPhoneNumber);
+    //console.log(listPhoneNumber);
     fetch(API_SERVER + endpoint /* + "&pays=" + activePays.id*/, {
       method: "POST",
       headers: {
@@ -275,11 +275,13 @@ const MyProScreen = ({ route, navigation }) => {
     })
       .then((res) => res.json())
       .then((resJson) => {
-        //console.log(resJson); 
+        console.log(resJson); 
         setData(resJson);
         setUnavailableService(false);
 
         if (resJson && resJson.contacts && (resJson.contacts.length > 0)) {
+          //console.log("aeorpzeorrrrrrrrrrrrrrroooooooooooooo");
+          //console.log(resJson.contacts);
           setNotFoundProsContactsOnZDP(
             filteredProsContacts.filter((contact) =>
               contact && contact.fullPhoneNumber && resJson.contacts.includes(contact.fullPhoneNumber)
@@ -326,27 +328,27 @@ const MyProScreen = ({ route, navigation }) => {
                   beforeCelebrityShow={[]}
                   afterCelebrityShow={[{
                         imageSource: (globalImages?.find((im) => im.id == "couture-1")?.image),
-                        text: "Découvrez des modèles pour homme de vos tailleurs préférés",
+                        text: "Découvres les modèles pour homme de vos tailleurs préférés",
                         imageStyle: {width: 270, height: 270},
                         imageResizeMode: "contain"
                     }, {
                         imageSource: (globalImages?.find((im) => im.id == "couture-2")?.image),
-                        text: "Découvrez des modèles pour femme de vos tailleurs préférés",
+                        text: "Découvres les modèles pour femme de vos tailleurs préférés",
                         imageStyle: {width: 270, height: 270},
                         imageResizeMode: "contain"
                     },{
                         imageSource: (globalImages?.find((im) => im.id == "chaussure-1")?.image),
-                        text: "Découvrez des chaussures pour homme de vos coordonniers préférés",
+                        text: "Découvres les chaussures pour homme de vos coordonniers préférés",
                         imageStyle: {width: 270, height: 270},
                         imageResizeMode: "contain"
                     }, {
                         imageSource: (globalImages?.find((im) => im.id == "chaussure-2")?.image),
-                        text: "Découvrez des chaussures pour femme de vos coordonniers préférés",
+                        text: "Découvres les chaussures pour femme de vos coordonniers préférés",
                         imageStyle: {width: 270, height: 270},
                         imageResizeMode: "contain"
                     }, {
                         imageSource: (globalImages?.find((im) => im.id == "montre-1")?.image),
-                        text: "Découvrez des montres de vos horlogiers préférés",
+                        text: "Découvres les montres de vos horlogiers préférés",
                         imageStyle: {width: 270, height: 270},
                         imageResizeMode: "contain"
                     }]}
@@ -508,27 +510,27 @@ const MyProScreen = ({ route, navigation }) => {
                         beforeCelebrityShow={[]}
                         afterCelebrityShow={[{
                               imageSource: (globalImages?.find((im) => im.id == "couture-1")?.image),
-                              text: "Découvrez des modèles pour homme de vos tailleurs préférés",
+                              text: "Découvres les modèles pour homme de vos tailleurs préférés",
                               imageStyle: {width: 270, height: 270},
                               imageResizeMode: "contain"
                           }, {
                               imageSource: (globalImages?.find((im) => im.id == "couture-2")?.image),
-                              text: "Découvrez des modèles pour femme de vos tailleurs préférés",
+                              text: "Découvres les modèles pour femme de vos tailleurs préférés",
                               imageStyle: {width: 270, height: 270},
                               imageResizeMode: "contain"
                           },{
                               imageSource: (globalImages?.find((im) => im.id == "chaussure-1")?.image),
-                              text: "Découvrez des chaussures pour homme de vos coordonniers préférés",
+                              text: "Découvres les chaussures pour homme de vos coordonniers préférés",
                               imageStyle: {width: 270, height: 270},
                               imageResizeMode: "contain"
                           }, {
                               imageSource: (globalImages?.find((im) => im.id == "chaussure-2")?.image),
-                              text: "Découvrez des chaussures pour femme de vos coordonniers préférés",
+                              text: "Découvres les chaussures pour femme de vos coordonniers préférés",
                               imageStyle: {width: 270, height: 270},
                               imageResizeMode: "contain"
                           }, {
                               imageSource: (globalImages?.find((im) => im.id == "montre-1")?.image),
-                              text: "Découvrez des montres de vos horlogiers préférés",
+                              text: "Découvres les montres de vos horlogiers préférés",
                               imageStyle: {width: 270, height: 270},
                               imageResizeMode: "contain"
                           }]}

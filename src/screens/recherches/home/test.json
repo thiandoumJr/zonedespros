@@ -1,4 +1,34 @@
 {
+    "boutiques": {
+        "content": [
+            {}
+        ],
+        "empty": false,
+        "first": true,
+        "last": true,
+        "number": 0,
+        "numberOfElements": 1,
+        "pageable": {
+            "offset": 0,
+            "pageNumber": 0,
+            "pageSize": 20,
+            "paged": true,
+            "sort": {},
+            "unpaged": false
+        },
+        "size": 20,
+        "sort": {
+            "empty": true,
+            "sorted": false,
+            "unsorted": true
+        },
+        "totalElements": 1,
+        "totalPages": 1
+    },
+    "contacts": []
+}
+
+{
     "content": [
         {
             "id": 758,
