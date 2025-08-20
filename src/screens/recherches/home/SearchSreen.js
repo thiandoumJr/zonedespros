@@ -271,6 +271,7 @@ const SearchScreen = ({ route, navigation }) => {
       let { status } = await Location.requestForegroundPermissionsAsync();
       
       if (status !== 'granted') {
+        Alert.alert("Accés à ta localisation", "Pour te permettre de visiter les boutiques dans ta zone, vas dans paramétres ou réglages de ton téléphone pour donner l'autorisation d'accés à ta géolocalisation à ZoneDesPros.");
         setErrorLocation(true);
         setLoading(false);
         return;

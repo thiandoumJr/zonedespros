@@ -206,8 +206,7 @@ const Navigation = () => {
 
 
 
-  useEffect(() => {
-
+  /*useEffect(() => {
     CheckContactsPermission()
     .then((status) => {
       if(status == Contacts.PermissionStatus.GRANTED){
@@ -221,7 +220,7 @@ const Navigation = () => {
     })
 
     requestAppData();
-  }, []);
+  }, []);*/
 
 
   useEffect(() => {
@@ -229,6 +228,21 @@ const Navigation = () => {
     getUserData()
     .then((response) => { 
       setIsWhereToGoDetermined(true);
+
+      CheckContactsPermission()
+      .then((status) => {
+        if(status == Contacts.PermissionStatus.GRANTED){
+          loadingContactsConfiguration();
+        }else{
+          setIsAskingAutorisationModalVisible(true);
+        }
+      })
+      .catch((error) => {
+        loadingContactsConfiguration();
+      })
+
+      requestAppData();
+
       if(response && response.user && response.token){
         console.log("User Data Successfully retrieved from SecureStore!");
         console.log(response.user);
