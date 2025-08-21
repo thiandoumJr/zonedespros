@@ -354,7 +354,7 @@ const Navigation = () => {
                         resizeMode="contain"
                       />
                       <Text style={{marginTop:10, fontSize:18, textAlign: "center"}}>
-                        Pour te permettre de visiter les boutiques et ateliers de tes tailleurs préférés, ZoneDesPros a besoin de te lister tes contacts. Donnes-lui l’autorisation.
+                          Pour te permettre de sélectionner tes Contacts Pros et visiter leurs boutiques ou ateliers, ZoneDesPros a besoin de te lister tes contacts. Donnes-lui l’autorisation.
                       </Text>
                     </View>
                     <View style={{flexDirection: "column", justifyContent: "center", alignItems: "center"}}>

@@ -64,7 +64,7 @@ export const ProsContactsSelection = ({isProsContactsSelectionModalVisible, setI
             const { status } = await Contacts.requestPermissionsAsync();
             if (status === 'granted') {
                 loadContacts().then((lc) => {
-                    console.log(lc);
+                    //console.log(lc);
 
                     setContacts([...lc]);
                     setFilteredContacts([...lc]);
@@ -186,7 +186,7 @@ export const ProsContactsSelection = ({isProsContactsSelectionModalVisible, setI
                             <Text style={styles.emptyList}>{"Pas de contacts trouvés."}</Text>
                             :
                             <View style={{flexDirection: "column", alignItems: "center", justifyContent: "flex-start"}}>
-                                <Text style={styles.emptyList}>{"Donnez la permission pour accéder à vos contacts"}</Text>
+                                <Text style={{...styles.emptyList, fontSize: 18}}>{"Pour te permettre de sélectionner tes Contacts Pros et visiter leurs boutiques ou ateliers, ZoneDesPros a besoin de te lister tes contacts. Donnes-lui l’autorisation."}</Text>
                                 <TouchableOpacity style={{...styles.btn, backgroundColor: green}}
                                     onPress = {() => {setLoading(true); loadingContactsConfiguration();}}>
                                     <Ionicons name='add-circle-outline' color={"black"} size={30} />

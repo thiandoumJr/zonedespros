@@ -2,7 +2,7 @@
   "expo": {
     "name": "ZoneDesPros",
     "slug": "ZoneDesPros",
-    "version": "2.0.2",
+    "version": "2.0.3",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -24,12 +24,12 @@
         "usesNonExemptEncryption": false
       },
       "infoPlist": {
-        "NSLocationWhenInUseUsageDescription": "$(PRODUCT_NAME) nécessite l'accés à votre localisation pour vous afficher la carte des boutiques.",
-        "NSLocationAlwaysAndWhenInUseUsageDescription": "$(PRODUCT_NAME) nécessite l'accés à votre localisation pour vous afficher la carte des boutiques."
+        "NSLocationWhenInUseUsageDescription": "$(PRODUCT_NAME) nécessite l'accés à votre localisation pour vous afficher la carte des boutiques autour de votre position.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "$(PRODUCT_NAME) nécessite l'accés à votre localisation pour vous afficher la carte des boutiques autour de votre position."
       },
       "supportsTablet": true,
       "bundleIdentifier": "com.zonedespros",
-      "buildNumber": "17"
+      "buildNumber": "19"
     },
     "android": {
       "config": {
@@ -43,7 +43,7 @@
       ],
       "googleServicesFile": "./google-services.json",
       "package": "com.zonedespros",
-      "versionCode": 17,
+      "versionCode": 19,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#F1F1FB"
@@ -59,6 +59,18 @@
         "expo-updates",
         {
           "username": "mohadoum"
+        }
+      ],
+      [
+        "expo-contacts",
+        {
+          "contactsPermission": "Pour te permettre de sélectionner tes Contacts Pros et visiter leurs boutiques, $(PRODUCT_NAME) a besoin d'afficher ta liste des contacts."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Pour te permettre de voir sur une carte les ateliers ou boutiques dans ta zone, $(PRODUCT_NAME) a besoin d'accéder à ta position."
         }
       ]
     ],
