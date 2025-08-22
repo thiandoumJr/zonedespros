@@ -29,7 +29,8 @@
       },
       "supportsTablet": true,
       "bundleIdentifier": "com.zonedespros",
-      "buildNumber": "21"
+      "buildNumber": "21",
+      "runtimeVersion": "2.0.5"
     },
     "android": {
       "config": {
