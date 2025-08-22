@@ -2,7 +2,7 @@
   "expo": {
     "name": "ZoneDesPros",
     "slug": "ZoneDesPros",
-    "version": "2.0.4",
+    "version": "2.0.5",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -29,7 +29,7 @@
       },
       "supportsTablet": true,
       "bundleIdentifier": "com.zonedespros",
-      "buildNumber": "20"
+      "buildNumber": "21"
     },
     "android": {
       "config": {
@@ -43,7 +43,8 @@
       ],
       "googleServicesFile": "./google-services.json",
       "package": "com.zonedespros",
-      "versionCode": 20,
+      "versionCode": 21,
+      "runtimeVersion": "2.0.5",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#F1F1FB"
