@@ -271,7 +271,7 @@ const SearchScreen = ({ route, navigation }) => {
       let { status } = await Location.requestForegroundPermissionsAsync();
       
       if (status !== 'granted') {
-        Alert.alert("Accés à ta localisation", "Pour te permettre de visiter les boutiques dans ta zone, vas dans paramétres ou réglages de ton téléphone pour donner l'autorisation d'accés à ta géolocalisation à ZoneDesPros.");
+        Alert.alert("Accés à ta localisation", "Pour te permettre de visiter les boutiques dans ta zone, vas dans paramétres ou réglages de ton téléphone pour donner l'autorisation d'accés à ta géolocalisation à ZoneDesPros. Votre localisation n'est pas stockée dans nos serveurs.");
         setErrorLocation(true);
         setLoading(false);
         return;
@@ -394,7 +394,7 @@ const SearchScreen = ({ route, navigation }) => {
             resizeMode="contain"
           />
           <Text style={{marginTop:10, fontSize:18, textAlign: "center", paddingHorizontal: 5}}>
-            Pour te permettre de visiter les boutiques et ateliers dans ta zone, ZoneDesPros a besoin de ta position. Donnes-lui l’autorisation.
+            Pour te permettre de visiter les boutiques et ateliers dans ta zone, ZoneDesPros a besoin de ta position. Donnes-lui l’autorisation. {"\n\n"}<Text style={{fontSize: 15, color: "gray"}}>Votre localisation n'est pas stockée {"\n"} dans nos serveurs.</Text>
           </Text>
           <TouchableOpacity
               onPress={() => {
@@ -1118,7 +1118,7 @@ const styles = StyleSheet.create({
     borderColor: 'black',
     borderWidth: 1,
     backgroundColor: 'black',
-    marginTop: 40,
+    marginTop: 20,
     marginBottom: 20
   },
    btnText:{

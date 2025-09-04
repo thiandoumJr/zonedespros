@@ -6,10 +6,11 @@ import { AuthContext } from '../../navigation';
 import { loadContacts, initDb, loadSelectedProsFromDb, insertContactOnDb, deleteContactOnDb } from '../../navigation/DatabaseInteraction';
 import * as Contacts from 'expo-contacts';
 
-export const ProsContactsSelection = ({isProsContactsSelectionModalVisible, setIsProsContactsSelectionModalVisible}) => {
+export const ProsContactsSelection = ({}) => {
     const {selectedPros, setSelectedPros, updateSelectedPros, contacts, setContacts, updateContacts
         , filteredContacts, setFilteredContacts, updateFilteredContacts
         , hasSearchedProsOnZDP, setHasSearchedProsOnZDP, updateHasSearchedProsOnZDP
+        , isProsContactsSelectionModalVisible, setIsProsContactsSelectionModalVisible, updateProsContactsSelectionModalVisible
     } = useContext(AuthContext);
 
     const [loading, setLoading] = useState(false);
@@ -90,25 +91,31 @@ export const ProsContactsSelection = ({isProsContactsSelectionModalVisible, setI
 
 
     const toggleProSelection = (contact) => {
-        const contactId = contact.id;
-        const isSelected = selectedPros.includes(contactId);
-
-        if (isSelected) {
-            // Deselect: Remove from state and database
-            setSelectedPros(prev => prev.filter(id => id !== contactId));
-            deleteContactOnDb(contactId);
+        try {
+            const contactId = contact?.id;
+            const isSelected = selectedPros.includes(contactId);
             
-        } else {
-            // Select: Add to state and database
-            setSelectedPros(prev => [...prev, contactId]);
-            insertContactOnDb(contact);
-        }
+            console.log(isSelected);
+
+            if (isSelected) {
+                // Deselect: Remove from state and database
+                setSelectedPros((prev) => {return prev.filter(id => id !== contactId);});
+                deleteContactOnDb(contactId);
+                
+            } else {
+                // Select: Add to state and database
+                setSelectedPros((prev) => {return [...prev, contactId];});
+                insertContactOnDb(contact);
+            }
+        }catch(e) {
+            console.log(e);
+        };
     };
 
 
     const renderContactItem = ({ item }) => {
-        const isPro = selectedPros.includes(item.id);
-        const phoneNumber = item.phoneNumbers && item.phoneNumbers.length > 0
+        const isPro = selectedPros.includes(item?.id || 0);
+        const phoneNumber = item && item.phoneNumbers && item.phoneNumbers.length > 0
             ? item.phoneNumbers[0].number
             : 'Pas de numéro de téléphone';
 
@@ -116,12 +123,12 @@ export const ProsContactsSelection = ({isProsContactsSelectionModalVisible, setI
             <TouchableOpacity
                 style={[
                     styles.contactItem,
-                    isPro ? styles.selectedContactItem : null,
+                    isPro ? styles.selectedContactItem : {},
                 ]}
                 onPress={() => toggleProSelection(item)}
             >
                 <View style={styles.contactInfo}>
-                    <Text style={styles.contactName}>{item.name}</Text>
+                    <Text style={styles.contactName}>{item?.name || "unknown"}</Text>
                     <Text style={styles.contactPhone}>{phoneNumber}</Text>
                 </View>
                 {isPro && (
@@ -186,7 +193,7 @@ export const ProsContactsSelection = ({isProsContactsSelectionModalVisible, setI
                             <Text style={styles.emptyList}>{"Pas de contacts trouvés."}</Text>
                             :
                             <View style={{flexDirection: "column", alignItems: "center", justifyContent: "flex-start"}}>
-                                <Text style={{...styles.emptyList, fontSize: 18}}>{"Pour te permettre de sélectionner tes Contacts Pros et visiter leurs boutiques ou ateliers, ZoneDesPros a besoin de te lister tes contacts. Donnes-lui l’autorisation."}</Text>
+                                <Text style={{...styles.emptyList, fontSize: 18}}>{"Pour te permettre de sélectionner tes Contacts Pros et visiter leurs boutiques ou ateliers, ZoneDesPros a besoin de te lister tes contacts. Donnes-lui l’autorisation.\n\n"} <Text style={{fontSize: 15, color: "gray"}}>Vos contacts ne sont pas stockés dans nos serveurs.</Text></Text>
                                 <TouchableOpacity style={{...styles.btn, backgroundColor: green}}
                                     onPress = {() => {setLoading(true); loadingContactsConfiguration();}}>
                                     <Ionicons name='add-circle-outline' color={"black"} size={30} />
@@ -354,7 +361,7 @@ const styles = StyleSheet.create({
         borderColor: 'black',
         borderWidth: 1,
         backgroundColor: 'black',
-        marginTop: 40,
+        marginTop: 20,
         marginBottom: 20
     },
     btnText:{

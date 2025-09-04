@@ -122,6 +122,11 @@ const Navigation = () => {
     setHasSearchedProsOnZDP(newState);
   };
 
+  const [isProsContactsSelectionModalVisible, setIsProsContactsSelectionModalVisible] = useState(false);
+  const updateProsContactsSelectionModalVisible = (newState) => {
+    updateProsContactsSelectionModalVisible(newState);
+  };
+
   const requestAppData = () => {
     fetch(API_SERVER + "/api/public/app-data/", {
         headers: {
@@ -187,13 +192,13 @@ const Navigation = () => {
                       setFilteredContacts([...lc]);
   
                       initDb(); // Initialize database table
-                  
+
                       setSelectedPros(loadSelectedProsFromDb()); // Load existing pros on startup
                   })
-                  .catch((error) => Alert.alert('Contacts Inaccessibles', "Pour sélectionner tes Contacts Pros, vas dans paramétres ou réglages de ton téléphone pour donner les permissions d'accéder à tes contacts."));
+                  .catch((error) => Alert.alert('Contacts Inaccessibles', "Pour sélectionner tes Contacts Pros, vas dans paramétres ou réglages de ton téléphone pour donner les permissions d'accéder à tes contacts.\n\nVos contacts ne sont pas stockés dans nos serveurs."));
   
               } else {
-                  Alert.alert('Contacts Inaccessibles', "Pour sélectionner tes Contacts Pros, vas dans paramétres ou réglages de ton téléphone pour donner les permissions d'accéder à tes contacts.");
+                  Alert.alert('Contacts Inaccessibles', "Pour sélectionner tes Contacts Pros, vas dans paramétres ou réglages de ton téléphone pour donner les permissions d'accéder à tes contacts.\n\nVos contacts ne sont pas stockés dans nos serveurs.");
                   setIsLoadingMyProScreen(false);
               }
   
@@ -259,12 +264,18 @@ const Navigation = () => {
      
     }, []);
 
+    console.log("kjuhoiuerhhhhhhhhhhhhhhhhhhhhhheeeeeeeeeeeeeeeeeeeeehhhhhhhhhh");
+    console.log(hasSearchedProsOnZDP);
+    console.log("zzz");
+    console.log();
+
 
 
   return (
     <AuthContext.Provider value={{userData, setUserData, updateUserData, selectedPros, setSelectedPros, updateSelectedPros
       , contacts, setContacts, updateContacts, filteredContacts, setFilteredContacts, updateFilteredContacts
       , hasSearchedProsOnZDP, setHasSearchedProsOnZDP, updateHasSearchedProsOnZDP
+      , isProsContactsSelectionModalVisible, setIsProsContactsSelectionModalVisible, updateProsContactsSelectionModalVisible
       , isLoadingMyProScreen, setIsLoadingMyProScreen
       , preferredBoutiques, setPreferredBoutiques, appData, setAppData}}>
           <NavigationContainer theme={MyTheme}>
@@ -355,6 +366,7 @@ const Navigation = () => {
                       />
                       <Text style={{marginTop:10, fontSize:18, textAlign: "center"}}>
                           Pour te permettre de sélectionner tes Contacts Pros et visiter leurs boutiques ou ateliers, ZoneDesPros a besoin de te lister tes contacts. Donnes-lui l’autorisation.
+                          {"\n\n"}<Text style={{fontSize: 15, color: "gray"}}>Vos contacts ne sont pas stockés dans nos serveurs.</Text>
                       </Text>
                     </View>
                     <View style={{flexDirection: "column", justifyContent: "center", alignItems: "center"}}>
@@ -486,7 +498,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 40,
+    marginTop: 20,
     marginBottom: 20,
     paddingHorizontal: 5
   },

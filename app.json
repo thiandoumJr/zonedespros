@@ -2,7 +2,7 @@
   "expo": {
     "name": "ZoneDesPros",
     "slug": "ZoneDesPros",
-    "version": "2.0.6",
+    "version": "2.0.7",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -29,8 +29,8 @@
       },
       "supportsTablet": true,
       "bundleIdentifier": "com.zonedespros",
-      "buildNumber": "21",
-      "runtimeVersion": "2.0.6"
+      "buildNumber": "22",
+      "runtimeVersion": "2.0.7"
     },
     "android": {
       "config": {
@@ -44,8 +44,8 @@
       ],
       "googleServicesFile": "./google-services.json",
       "package": "com.zonedespros",
-      "versionCode": 21,
-      "runtimeVersion": "2.0.6",
+      "versionCode": 22,
+      "runtimeVersion": "2.0.7",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#F1F1FB"
@@ -66,13 +66,13 @@
       [
         "expo-contacts",
         {
-          "contactsPermission": "Pour te permettre de sélectionner tes Contacts Pros et visiter leurs boutiques, $(PRODUCT_NAME) a besoin d'afficher ta liste des contacts."
+          "contactsPermission": "Pour te permettre de sélectionner tes Contacts Pros et visiter leurs boutiques, $(PRODUCT_NAME) a besoin d'afficher ta liste des contacts. \nVos contacts ne sont pas stockés dans nos serveurs."
         }
       ],
       [
         "expo-location",
         {
-          "locationAlwaysAndWhenInUsePermission": "Pour te permettre de voir sur une carte les ateliers ou boutiques dans ta zone, $(PRODUCT_NAME) a besoin d'accéder à ta position."
+          "locationAlwaysAndWhenInUsePermission": "Pour te permettre de voir sur une carte les ateliers ou boutiques dans ta zone, $(PRODUCT_NAME) a besoin d'accéder à ta position. \nVotre localisation n'est pas stockée dans nos serveurs."
         }
       ]
     ],

@@ -904,7 +904,7 @@ const styles = StyleSheet.create({
     borderColor: 'black',
     borderWidth: 1,
     backgroundColor: 'black',
-    marginTop: 40,
+    marginTop: 20,
     marginBottom: 20
   },
    btnText:{

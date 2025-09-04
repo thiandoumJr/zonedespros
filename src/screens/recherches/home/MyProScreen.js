@@ -24,6 +24,7 @@ const MyProScreen = ({ route, navigation }) => {
   const {selectedPros, setSelectedPros, updateSelectedPros, contacts, setContacts, updateContacts, 
     userData, setUserData, preferredBoutiques, setPreferredBoutiques, appData, setAppData,
     hasSearchedProsOnZDP, setHasSearchedProsOnZDP, updateHasSearchedProsOnZDP,
+    isProsContactsSelectionModalVisible, setIsProsContactsSelectionModalVisible, updateProsContactsSelectionModalVisible,
     isLoadingMyProScreen, setIsLoadingMyProScreen} = useContext(AuthContext);
 
   const [myProContacts, setMyProContacts] = useState([]);
@@ -43,7 +44,6 @@ const MyProScreen = ({ route, navigation }) => {
   const [isLoading2, setIsLoading2] = useState(false);
 
   const [isAtelierModalVisible, setIsAtelierModalVisible] = useState(false);
-  const [isProsContactsSelectionModalVisible, setIsProsContactsSelectionModalVisible] = useState(false);
   const [isPaysModalVisible, setIsPaysModalVisible] = useState(false);
   const [paysToRender, setPaysToRender] = useState([]);
 
@@ -355,7 +355,7 @@ const MyProScreen = ({ route, navigation }) => {
             />
 
             <Text style={{...styles.normalText, textAlign: "center", paddingHorizontal: 20}}>
-                Sélectionnes tes contacts ayant des ateliers ou boutiques (tes contacts Pros) pour découvrir les produits qu'ils exposent dans leurs boutiques.
+                Sélectionnes tes contacts ayant des ateliers ou boutiques (tes contacts Pros) pour découvrir les produits qu'ils exposent dans leurs boutiques. {"\n\n"}<Text style={{fontSize: 15, color: "gray"}}>Vos contacts ne sont pas stockés dans nos serveurs.</Text>
             </Text>
 
             <TouchableOpacity style={{...styles.btn, backgroundColor: (isLightOn ? appMainColor : "black")}}
@@ -382,7 +382,7 @@ const MyProScreen = ({ route, navigation }) => {
                       >
                           <View style={{...styles.centeredView, backgroundColor: "white"}}>
             
-                              <ProsContactsSelection isProsContactsSelectionModalVisible={isProsContactsSelectionModalVisible} setIsProsContactsSelectionModalVisible={setIsProsContactsSelectionModalVisible}/>
+                              <ProsContactsSelection/> 
                                 
                           </View>
                       </Modal>
@@ -595,7 +595,7 @@ const MyProScreen = ({ route, navigation }) => {
                       >
                           <View style={{...styles.centeredView, backgroundColor: "white"}}>
             
-                              <ProsContactsSelection isProsContactsSelectionModalVisible={isProsContactsSelectionModalVisible} setIsProsContactsSelectionModalVisible={setIsProsContactsSelectionModalVisible}/>
+                              <ProsContactsSelection />
                                 
                           </View>
                       </Modal>
@@ -718,7 +718,7 @@ const styles = StyleSheet.create({
     borderColor: 'black',
     borderWidth: 1,
     backgroundColor: 'black',
-    marginTop: 40,
+    marginTop: 20,
     marginBottom: 20
   },
    btnText:{

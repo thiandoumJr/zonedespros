@@ -390,7 +390,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: 'black',
-    marginTop: 40,
+    marginTop: 20,
     marginBottom: 20
   },
    btnText:{
