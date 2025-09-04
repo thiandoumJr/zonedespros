@@ -308,6 +308,10 @@ const SearchScreen = ({ route, navigation }) => {
           // Navigate to the specific screen with the business object
           navigation.navigate('boutique_showroom', {boutique: selectedBusiness, navigation: navigation});
         }
+      }else if (data.type === 'openUrl') {
+        
+        Linking.openURL(data.url);
+
       }
     } catch (error) {
       console.error('Error parsing WebView message:', error);
@@ -834,10 +838,10 @@ const SearchScreen = ({ route, navigation }) => {
                   </div>
                   <div class="info-buttons">
                     <button class="btn btn-primary" onclick="viewBusiness(\${business.id})">
-                      👀 Voir Produits
+                      🛒 Voir Produits
                     </button>
                     <button class="btn btn-secondary" onclick="getDirections(\${business.lat}, \${business.lng})">
-                      🧭 Directions
+                      🛣️ Itinéraire
                     </button>
                   </div>
                 </div>

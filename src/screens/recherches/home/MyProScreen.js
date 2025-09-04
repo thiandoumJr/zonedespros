@@ -320,53 +320,54 @@ const MyProScreen = ({ route, navigation }) => {
           </View>
 
         </View>
-        <View style={{flexDirection: "column", alignItems: "center", justifyContent: "center", marginVertical: 20}}>
+        <ScrollView style={{flex: 1}}>
+          <View style={{flexDirection: "column", alignItems: "center", justifyContent: "center", marginVertical: 20}}>
 
-            <Diapo
-                  adjustmentIndex={0}
-                  celebrity={null}
-                  beforeCelebrityShow={[]}
-                  afterCelebrityShow={[{
-                        imageSource: (globalImages?.find((im) => im.id == "couture-1")?.image),
-                        text: "Découvres les modèles pour homme de vos tailleurs préférés",
-                        imageStyle: {width: 270, height: 270},
-                        imageResizeMode: "contain"
-                    }, {
-                        imageSource: (globalImages?.find((im) => im.id == "couture-2")?.image),
-                        text: "Découvres les modèles pour femme de vos tailleurs préférés",
-                        imageStyle: {width: 270, height: 270},
-                        imageResizeMode: "contain"
-                    },{
-                        imageSource: (globalImages?.find((im) => im.id == "chaussure-1")?.image),
-                        text: "Découvres les chaussures pour homme de vos coordonniers préférés",
-                        imageStyle: {width: 270, height: 270},
-                        imageResizeMode: "contain"
-                    }, {
-                        imageSource: (globalImages?.find((im) => im.id == "chaussure-2")?.image),
-                        text: "Découvres les chaussures pour femme de vos coordonniers préférés",
-                        imageStyle: {width: 270, height: 270},
-                        imageResizeMode: "contain"
-                    }, {
-                        imageSource: (globalImages?.find((im) => im.id == "montre-1")?.image),
-                        text: "Découvres les montres de vos horlogiers préférés",
-                        imageStyle: {width: 270, height: 270},
-                        imageResizeMode: "contain"
-                    }]}
-            />
+              <Diapo
+                    adjustmentIndex={0}
+                    celebrity={null}
+                    beforeCelebrityShow={[]}
+                    afterCelebrityShow={[{
+                          imageSource: (globalImages?.find((im) => im.id == "couture-1")?.image),
+                          text: "Découvres les modèles pour homme de vos tailleurs préférés",
+                          imageStyle: {width: 270, height: 270},
+                          imageResizeMode: "contain"
+                      }, {
+                          imageSource: (globalImages?.find((im) => im.id == "couture-2")?.image),
+                          text: "Découvres les modèles pour femme de vos tailleurs préférés",
+                          imageStyle: {width: 270, height: 270},
+                          imageResizeMode: "contain"
+                      },{
+                          imageSource: (globalImages?.find((im) => im.id == "chaussure-1")?.image),
+                          text: "Découvres les chaussures pour homme de vos coordonniers préférés",
+                          imageStyle: {width: 270, height: 270},
+                          imageResizeMode: "contain"
+                      }, {
+                          imageSource: (globalImages?.find((im) => im.id == "chaussure-2")?.image),
+                          text: "Découvres les chaussures pour femme de vos coordonniers préférés",
+                          imageStyle: {width: 270, height: 270},
+                          imageResizeMode: "contain"
+                      }, {
+                          imageSource: (globalImages?.find((im) => im.id == "montre-1")?.image),
+                          text: "Découvres les montres de vos horlogiers préférés",
+                          imageStyle: {width: 270, height: 270},
+                          imageResizeMode: "contain"
+                      }]}
+              />
 
-            <Text style={{...styles.normalText, textAlign: "center", paddingHorizontal: 20}}>
-                Sélectionnes tes contacts ayant des ateliers ou boutiques (tes contacts Pros) pour découvrir les produits qu'ils exposent dans leurs boutiques. {"\n\n"}<Text style={{fontSize: 15, color: "gray"}}>Vos contacts ne sont pas stockés dans nos serveurs.</Text>
-            </Text>
+              <Text style={{...styles.normalText, textAlign: "center", paddingHorizontal: 20}}>
+                  Sélectionnes tes contacts ayant des ateliers ou boutiques (tes contacts Pros) pour découvrir les produits qu'ils exposent dans leurs boutiques. {"\n\n"}<Text style={{fontSize: 15, color: "gray"}}>Vos contacts ne sont pas stockés dans nos serveurs.</Text>
+              </Text>
 
-            <TouchableOpacity style={{...styles.btn, backgroundColor: (isLightOn ? appMainColor : "black")}}
-                onPress = {() => {setIsProsContactsSelectionModalVisible(true)}}>
-                <Text style={{...styles.btnText, color: (isLightOn ? "black" : appMainColor)}}>
-                    Sélectionner mes pros
-                </Text>
-            </TouchableOpacity>
+              <TouchableOpacity style={{...styles.btn, backgroundColor: (isLightOn ? appMainColor : "black")}}
+                  onPress = {() => {setIsProsContactsSelectionModalVisible(true)}}>
+                  <Text style={{...styles.btnText, color: (isLightOn ? "black" : appMainColor)}}>
+                      Sélectionner mes pros
+                  </Text>
+              </TouchableOpacity>
 
-        </View>
-
+          </View>
+        </ScrollView>
 
 
         {isProsContactsSelectionModalVisible &&
@@ -584,21 +585,23 @@ const MyProScreen = ({ route, navigation }) => {
 
             {isProsContactsSelectionModalVisible &&
                     <View style={{position: "absolute", flex:1, elevation: 2000, zIndex: 2000, backgroundColor: lightAppMainColor}}>
-                      <Modal 
-                          visible={isProsContactsSelectionModalVisible} 
-                          onRequestClose = {() => {
-                            setIsProsContactsSelectionModalVisible(false); 
-                            setHasSearchedProsOnZDP(false);
-                          }}
-                          animationType="slide"
-                          transparent={true}
-                      >
-                          <View style={{...styles.centeredView, backgroundColor: "white"}}>
-            
-                              <ProsContactsSelection />
-                                
-                          </View>
-                      </Modal>
+                      <SafeAreaView>
+                        <Modal 
+                            visible={isProsContactsSelectionModalVisible} 
+                            onRequestClose = {() => {
+                              setIsProsContactsSelectionModalVisible(false); 
+                              setHasSearchedProsOnZDP(false);
+                            }}
+                            animationType="slide"
+                            transparent={true}
+                        >
+                            <View style={{...styles.centeredView, backgroundColor: "white"}}>
+              
+                                <ProsContactsSelection />
+                                  
+                            </View>
+                        </Modal>
+                      </SafeAreaView>
                     </View>
 
             }

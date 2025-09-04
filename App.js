@@ -22,7 +22,7 @@ async function onFetchUpdateAsync() {
       }
     } catch (error) {
       // You can also add an alert() to see the error message in case of an error when fetching updates.
-      console.log(`Error fetching latest Ecolux update: ${error}`);
+      console.log(`Error fetching latest ZoneDesPros update: ${error}`);
     }
 }
 
