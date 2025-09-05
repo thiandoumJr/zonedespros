@@ -838,7 +838,7 @@ const SearchScreen = ({ route, navigation }) => {
                   </div>
                   <div class="info-buttons">
                     <button class="btn btn-primary" onclick="viewBusiness(\${business.id})">
-                      🛒 Voir Produits
+                      -> 🛒 Voir Produits
                     </button>
                     <button class="btn btn-secondary" onclick="getDirections(\${business.lat}, \${business.lng})">
                       🛣️ Itinéraire
