@@ -3,8 +3,8 @@ import { Platform } from 'react-native'
 export const API_SERVER = "https://www.zonedespros.com" //"http://192.168.1.9:8000"
 //WARNING DO NOT TOUCH! CRITICAL DATA!
 export const APP_VERSION_IN_STORE = {
-  'APPLE_STORE': '21-08-2025', 
-  'GOOGLE_PLAY_STORE': '21-08-2025'
+  'APPLE_STORE': '16-09-2025', 
+  'GOOGLE_PLAY_STORE': '16-09-2025'
 }
 
 export const appMainColor = (Platform.OS == "ios") ? 'rgba(230, 155, 153, 1)' : 'rgba(248, 169, 164, 1)' //"#4DD4FF"

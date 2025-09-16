@@ -22,12 +22,15 @@ import HeaderBoutique from "../../../components/header/HeaderBoutique";
 
 const BoutiqueShowroom = ({ route, navigation }) => {
     const { boutique } = route.params;
+
+    const initialPage = 0;
+    const initialSize = 7;
     
     const [data, setData] = useState(null);
 
     const [models, setModels] = useState([]);
-    const [page, setPage] = useState(0);
-    const [size, setsize] = useState(7);
+    const [page, setPage] = useState(initialPage);
+    const [size, setsize] = useState(initialSize);
     
     const [categories, setCategories] = useState([]);
     const [activeCategorie, setActiveCategorie] = useState(null);
@@ -140,8 +143,8 @@ const BoutiqueShowroom = ({ route, navigation }) => {
                   idStructure: boutique && boutique.structure && boutique.structure.id,
                   idCategorie: (item && item.id) || 0,
                   ordonnancement: (activeFiltre && activeFiltre.ordre) || 1,
-                  page: page,
-                  size: size
+                  page: initialPage,
+                  size: initialSize
               });
           }} style={{...styles.btn, marginHorizontal: 10, marginTop: 10, marginBottom: 0}}>
               <Text style={styles.btnText}>
@@ -160,8 +163,8 @@ const BoutiqueShowroom = ({ route, navigation }) => {
                     idStructure: boutique && boutique.structure && boutique.structure.id,
                     idCategorie: (activeCategorie && activeCategorie.id) || 0,
                     ordonnancement: (item && item.ordre) || 1,
-                    page: page,
-                    size: size
+                    page: initialPage,
+                    size: initialSize
                 });
             }} style={{...styles.btn, marginHorizontal: 5, marginTop: 15, marginBottom: 15, backgroundColor: appMainColor}}>
                 <Text style={{...styles.btnText, color: 'black'}}>
@@ -219,12 +222,14 @@ const BoutiqueShowroom = ({ route, navigation }) => {
                         renderItem={renderCategories}
                         keyExtractor={(item) => item.id}
                         horizontal={true}
+                        showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false}
                     />
               )}
 
               {categories && categories.length > 0 &&
                   <FlatList data={[{ nom: "Hazard", ordre: 1 }, { nom: "Nouveautés", ordre: 2 }, { nom: "Prix", ordre: 3 } , { nom: "Populaires", ordre: 4 }]} 
-                  renderItem={renderFiltres} keyExtractor={(item) => item.ordre} horizontal={true}/>
+                  renderItem={renderFiltres} keyExtractor={(item) => item.ordre}
+                  horizontal={true} showsVerticalScrollIndicator={false} showsHorizontalScrollIndicator={false}/>
               }
 
               {isLoading ? (

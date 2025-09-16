@@ -17,6 +17,9 @@ import AutreScreen from '../screens/recherches/home/AutreScreen';
 import { API_SERVER, appMainColor, APP_VERSION_IN_STORE } from '../../assets/constants';
 import { loadContacts, initDb, loadSelectedProsFromDb, insertContactOnDb, deleteContactOnDb } from './DatabaseInteraction';
 import * as Contacts from 'expo-contacts';
+import * as Device from 'expo-device';
+import * as Notifications from 'expo-notifications';
+import Constants from 'expo-constants';
 
 
 const MyTheme = {
