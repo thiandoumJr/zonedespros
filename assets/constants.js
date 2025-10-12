@@ -1,4 +1,4 @@
-import { Platform } from 'react-native' 
+import { Platform } from 'react-native'
 
 export const API_SERVER = "https://www.zonedespros.com" //"http://192.168.1.9:8000"
 //WARNING DO NOT TOUCH! CRITICAL DATA!
