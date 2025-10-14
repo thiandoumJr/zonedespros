@@ -73,7 +73,15 @@ export default function TabLayout() {
 
   const [isProsContactsSelectionModalVisible, setIsProsContactsSelectionModalVisible] = useState(false);
   const updateProsContactsSelectionModalVisible = (newState) => {
-    updateProsContactsSelectionModalVisible(newState);
+    setIsProsContactsSelectionModalVisible(newState);
+  };
+
+  const [speechEventsOccurred, setSpeechEventsOccurred] = useState ({
+      all_boutiques_map_show: false,
+      my_pros_boutiques_liste_pros: false
+  });
+  const updateSpeechEventsOccurred = (newState) => {
+    setSpeechEventsOccurred(newState);
   };
 
   const requestAppData = () => {
@@ -221,6 +229,7 @@ export default function TabLayout() {
       , contacts, setContacts, updateContacts, filteredContacts, setFilteredContacts, updateFilteredContacts
       , hasSearchedProsOnZDP, setHasSearchedProsOnZDP, updateHasSearchedProsOnZDP
       , isProsContactsSelectionModalVisible, setIsProsContactsSelectionModalVisible, updateProsContactsSelectionModalVisible
+      , speechEventsOccurred, setSpeechEventsOccurred, updateSpeechEventsOccurred
       , isLoadingMyProScreen, setIsLoadingMyProScreen
       , preferredBoutiques, setPreferredBoutiques, appData, setAppData}}>
           <Tabs
@@ -234,9 +243,6 @@ export default function TabLayout() {
                   flexDirection: "row",
                   justifyContent: "space-around",
                   alignItems: "center"
-                },
-                tabBarItemStyle : {
-                  padding: 2
                 },
                 tabBarActiveTintColor: "black",
                 tabBarShowLabel: false,

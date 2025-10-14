@@ -5,22 +5,23 @@ import { Ionicons } from '@expo/vector-icons';
 import NetInfo from "@react-native-community/netinfo";
 import * as Location from 'expo-location';
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import * as Speech from 'expo-speech';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, Image, Linking, Modal, ScrollView, Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { WebView } from 'react-native-webview';
-import { API_SERVER, appMainColor, googleMapsAPIKey } from '../../../assets/constants';
+import { API_SERVER, appMainColor, googleMapsAPIKey, textSpeeches } from '../../../assets/constants';
+import { chooseRandomlyFromTextList } from '../../../custom-functions/algos';
 import { useStore } from '../../../custom-functions/zustand';
 import { AuthContext } from '../_layout';
 
 const MapShow = ({}) => {
-  const {userData, setUserData, appData, setAppData} = useContext(AuthContext);
+  const {userData, setUserData, appData, setAppData
+    , speechEventsOccurred, setSpeechEventsOccurred, updateSpeechEventsOccurred} = useContext(AuthContext);
   
   const [location, setLocation] = useState(null);
   const [loading, setLoading] = useState(true);
   const [errorLocation, setErrorLocation] = useState(false);
   const defaultLogoUri = Image.resolveAssetSource(require('../../../assets/boutique-ouvert.png')).uri;
-
-
 
   const {searchText} = useLocalSearchParams();
   const router = useRouter();
@@ -227,7 +228,26 @@ const MapShow = ({}) => {
   const webViewRef = useRef(null);
 
   useEffect(() => {
-    getCurrentLocation();
+    getCurrentLocation().then(
+      () => {
+        if (speechEventsOccurred && speechEventsOccurred.all_boutiques_map_show == false) {
+            let text = chooseRandomlyFromTextList(textSpeeches["allBoutiques"]["mapShow"]).trim();
+            console.log(text);
+            if (text) {
+              Speech.speak(text, {"language": "fr-FR", rate: 1, pitch: 1, volume: 2
+                , "onDone" : () => {
+                setSpeechEventsOccurred((s) => {
+                  console.log("Doooooooooooonnnnnnnnnnnnnnneeeeeeeeeeeee!!");
+                  return {...s, all_boutiques_map_show : true}; 
+                });
+              }
+
+              });
+            }
+        }
+      }
+    );
+
   }, []);
 
 
@@ -981,7 +1001,16 @@ const MapShow = ({}) => {
 
       <TouchableOpacity style={{position: "absolute", left: 5, bottom: 5
         , flexDirection: "column", alignItems: "center", justifyContent: "center", backgroundColor: "rgba(0, 0, 0, 0.7)"
-        , borderRadius: 10, padding: 5}} onPress={() => setIsInviteProModalVisible(true)}>
+        , borderRadius: 10, padding: 5}} onPress={() => {
+            setIsInviteProModalVisible(true);
+
+            let text = chooseRandomlyFromTextList(textSpeeches["allBoutiques"]["inviter"]).trim();
+            console.log(text);
+            if (text) {
+              Speech.speak(text, {"language": "fr-FR", rate: 1, pitch: 1, volume: 2});
+            }
+          
+          }}>
             <Image source={require("../../../assets/logo.png")} style={{width: 50, height: 50, margin: 0}} resizeMode="contain"/>
             <Text style={{fontSize: 13, textAlign: "center", color: "white"
               , fontFamily: "OpenSansBold"

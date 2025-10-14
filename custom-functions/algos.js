@@ -330,6 +330,13 @@ export const deleteAttributeDeeplyFromObject = (obj, attributeToDelete, attribut
     return obj;
   };
 
+  export const chooseRandomlyFromTextList = (list) => {
+    if (list && list.length > 0) {
+      return list[randomIntFromInterval(0, list.length -1)];
+    } else {
+      return "";
+    }
+  }
 
   
 

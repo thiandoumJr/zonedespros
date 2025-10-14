@@ -39,6 +39,44 @@ export const globalImages = [{id: "couture-1", image: require("../assets/images/
   , {id: "default-logo", image: require('../assets/boutique-ouvert.png')}
 ]
 
+export const textSpeeches = {
+  allBoutiques: {
+    mapShow : ["C'est l'heure du shopping, avec ZoneDesPros!", "Pas besoin de se déplacer pour visiter une boutique avec ZoneDesPros",
+        "Habilles-toi où tu veux avec ZoneDesPros", "Avec ZoneDesPros, les boutiques sont dans ta poche",
+        "Cliques sur les points rouges pour visiter les boutiques"//, "", "", "", "", ""
+    ],
+    inviter: [
+        "Tu connais des ateliers ou boutiques? Envoies-les un message d'invitation sur Whatsapp", 
+        "Pour voir tes boutiques ou ateliers préférés, invites-les à nous rejoindre par Whatsapp"//, "", ""
+    ]
+  },
+  myProsBoutiques: {
+    selectionPros: [
+      "Sélectionnes les numéros de tes Pros tailleurs et vendeurs parmi tes contacts pour découvrir leurs boutiques",
+      "Cliques sur les numéros de tes tailleurs et autres Pros"//, "", ""
+    ],
+    partage: [
+      "Invites tes Pros tailleurs et vendeurs à rejoindre ZoneDesPros pour visiter leurs boutiques",
+      "Tes tailleurs Pros n'ont pas encore rejoins ZoneDesPros, invites-les à rejoindre l'application"//, "", ""
+    ],
+    listePros: [
+      "C'est l'heure du shopping, avec ZoneDesPros!", "Pas besoin de se déplacer pour visiter tes boutiques préférées avec ZoneDesPros",
+      "Habilles-toi chez tes boutiques préférées avec ZoneDesPros", "Avec ZoneDesPros, tes boutiques préférées sont dans ta poche",
+      "Voici les boutiques de tes Pros"//, "", "", "", "", ""
+    ]
+  },
+  showroom: [
+        "Bienvenue dans la boutique de"
+  ],
+  plus: {
+    partage: [
+      "Invites ta famille à faire leur shopping avec ZoneDesPros",
+      "Fais découvrir ZoneDesPros à ta famille",
+      "Partage l'App par Whatsapp"//, "", "", ""
+    ]
+  }
+};
+
 
 /*export const inspiringCelebrities = [ 
   {id: 1, name: 'Nelson Mandela', lifetime: '1918-2013', achievement:  "Premier président d'Afrique du Sud, Principale figure de la lutte contre l'apartheid.", uri: 'nelson-mandela.jpg'},

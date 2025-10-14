@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import * as Linking from 'expo-linking';
+import * as Speech from 'expo-speech';
 import { useContext } from "react";
 import {
   Alert,
@@ -9,7 +10,8 @@ import {
   Text, TouchableOpacity,
   View
 } from "react-native";
-import { appMainColor, lightAppMainColor } from "../../../assets/constants";
+import { appMainColor, lightAppMainColor, textSpeeches } from "../../../assets/constants";
+import { chooseRandomlyFromTextList } from '../../../custom-functions/algos';
 import { AuthContext } from "../_layout";
 
 /* <> </> */
@@ -80,12 +82,20 @@ const Home = ({}) => {
                     <TouchableOpacity style={{...styles.item, flexDirection: "column", alignItems: "flex-start", justifyContent: "flex-end"
                       , backgroundColor: lightAppMainColor
                     }} 
-                      onPress={() => onShare()}>
+                      onPress={() => {
+                            let text = chooseRandomlyFromTextList(textSpeeches["plus"]["partage"]).trim();
+                            console.log(text);
+                            if (text) {
+                              Speech.speak(text, {"language": "fr-FR", rate: 1, pitch: 1, volume: 2});
+                            }
+
+                            onShare();
+                        }}>
                         <View style={{flexDirection: "row", width: "100%", alignItems: "center"}}>
                           <Ionicons name="people" color={"black"} size={35} style={styles.contentItemLeft}/>
                           <Text style={{...styles.text, color: "black"
                             , fontFamily: "OpenSansRegular", fontSize: 15
-                          }}> Partager avec mes amis et proches </Text>
+                          }}> Partager avec la famille </Text>
                           <Ionicons name="play" color="gray" size={20} style={styles.contentItemRight}/>
                         </View>
                         <Text style={{...styles.smallText, color: "black", fontWeight: "bold", alignSelf: "center"

@@ -1,5 +1,6 @@
 //import liraries
 import { Ionicons } from "@expo/vector-icons";
+import * as Speech from 'expo-speech';
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
@@ -16,8 +17,9 @@ import {
   TouchableOpacity,
   View
 } from "react-native";
-import { API_SERVER, appMainColor } from "../../../assets/constants";
+import { API_SERVER, appMainColor, textSpeeches } from "../../../assets/constants";
 import HeaderBoutique from "../../../components/header/HeaderBoutique";
+import { chooseRandomlyFromTextList } from "../../../custom-functions/algos";
 import { useStore } from "../../../custom-functions/zustand";
 
 const Showroom= ({}) => {
@@ -51,7 +53,17 @@ const Showroom= ({}) => {
     useEffect(() => {
       if(boutique && boutique.structure && boutique.structure.id) {
         requestCategories(boutique.structure.id);
-        requestModels({idStructure: boutique.structure.id, idCategorie: 0, ordonnancement: 1, page: page, size: size});
+        requestModels({idStructure: boutique.structure.id, idCategorie: 0, ordonnancement: 1, page: page, size: size})
+        .then(
+          () => {
+              let text = chooseRandomlyFromTextList(textSpeeches["showroom"]).trim();
+              console.log(text);
+              if (text) {
+                text = text + " " + boutique.structure.nomCommercial;
+                Speech.speak(text, {"language": "fr-FR", rate: 1, pitch: 1, volume: 2});
+              }
+            }
+        );
       }else{
         setIsLoading(false);
         setIsLoadingCategories(false);

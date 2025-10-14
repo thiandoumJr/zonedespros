@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import NetInfo from "@react-native-community/netinfo";
+import * as Speech from 'expo-speech';
 import { useContext, useEffect, useState } from "react";
 import {
   ActivityIndicator,
@@ -12,11 +13,12 @@ import {
   View
 } from "react-native";
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { API_SERVER, appMainColor, globalImages, green, lightAppMainColor } from '../../../assets/constants';
+import { API_SERVER, appMainColor, globalImages, green, lightAppMainColor, textSpeeches } from '../../../assets/constants';
 import List2 from "../../../components/list/List2";
 import List3 from "../../../components/list/List3";
 import Diapo from "../../../components/other/Diapo";
 import ProsContactsSelection from "../../../components/other/ProsContactsSelection";
+import { chooseRandomlyFromTextList } from '../../../custom-functions/algos';
 import { AuthContext } from "../_layout";
 
 const MyPros = ({}) => {
@@ -24,7 +26,9 @@ const MyPros = ({}) => {
     userData, setUserData, preferredBoutiques, setPreferredBoutiques, appData, setAppData,
     hasSearchedProsOnZDP, setHasSearchedProsOnZDP, updateHasSearchedProsOnZDP,
     isProsContactsSelectionModalVisible, setIsProsContactsSelectionModalVisible, updateProsContactsSelectionModalVisible,
-    isLoadingMyProScreen, setIsLoadingMyProScreen} = useContext(AuthContext);
+    isLoadingMyProScreen, setIsLoadingMyProScreen,
+    speechEventsOccurred, setSpeechEventsOccurred, updateSpeechEventsOccurred
+  } = useContext(AuthContext);
 
   const [myProContacts, setMyProContacts] = useState([]);
   const [adjustedContacts, setAdjustedContacts] = useState([]);
@@ -73,14 +77,45 @@ const MyPros = ({}) => {
       treatMyProContacts();
       setHasSearchedProsOnZDP(true); // Set to true after running the function
     }
+
   }, [selectedPros, contacts, hasSearchedProsOnZDP]);
 
 
   useEffect(() => {
-      /*setIsLoadingTag(true);
-      setIsLoadingMyProScreen(true);
-      setToLoad(<Caller callback={() => customizedSearch()}/>); */
-  }, []);
+      if(data?.boutiques?.content?.length > 0 ){
+        if (speechEventsOccurred && speechEventsOccurred.my_pros_boutiques_liste_pros == false) {
+            let text = chooseRandomlyFromTextList(textSpeeches["myProsBoutiques"]["listePros"]).trim();
+            console.log(text);
+            if (text) {
+              Speech.speak(text, {"language": "fr-FR", rate: 1, pitch: 1, volume: 2
+                , "onDone" : () => {
+                setSpeechEventsOccurred((s) => {
+                  console.log("Doooooooooooonnnnnnnnnnnnnnneeeeeeeeeeeee!!");
+                  return {...s, my_pros_boutiques_liste_pros : true}; 
+                });
+              }
+
+              });
+            }
+        }
+      }
+  }, [data]);
+
+
+
+  useEffect(() => {
+    // Check if selectedPros and contacts are not empty and the function hasn't run yet
+    if (isProsContactsSelectionModalVisible)
+    {
+      let text = chooseRandomlyFromTextList(textSpeeches["myProsBoutiques"]["selectionPros"]).trim();
+      console.log(text);
+      if (text) {
+        Speech.speak(text, {"language": "fr-FR", rate: 1, pitch: 1, volume: 2});
+      }
+    }
+    
+  }, [isProsContactsSelectionModalVisible]);
+
 
   const getMostPresentIndicatorOnPhoneNumbers = (indicators) => {
     let occurrences = [];
@@ -455,7 +490,15 @@ const MyPros = ({}) => {
                   /> 
 
                   <TouchableOpacity style={{...styles.btn, backgroundColor: (isLightOn ? appMainColor : "black")}}
-                        onPress = {() => onShare()}>
+                        onPress = {() => {
+                            let text = chooseRandomlyFromTextList(textSpeeches["myProsBoutiques"]["partage"]).trim();
+                            console.log(text);
+                            if (text) {
+                              Speech.speak(text, {"language": "fr-FR", rate: 1, pitch: 1, volume: 2});
+                            }
+
+                            onShare();
+                        }}>
                         <Text style={{...styles.btnText, color: (isLightOn ? "black" : appMainColor)
                           , fontFamily: "OpenSansRegular", fontSize: 18
                         }}>
