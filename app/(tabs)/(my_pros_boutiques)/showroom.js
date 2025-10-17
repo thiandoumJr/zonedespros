@@ -163,6 +163,14 @@ const Showroom= ({}) => {
                   page: initialPage,
                   size: initialSize
               });
+
+              let text = item && item.nom.trim();
+              console.log(text);
+              if (text) {
+                text = text + " disponible";
+                Speech.speak(text, {"language": "fr-FR", rate: 1, pitch: 1, volume: 2});
+              }
+
           }} style={{...styles.btn, marginHorizontal: 10, marginTop: 10, marginBottom: 0}}>
               <Text style={{...styles.btnText, fontFamily: "OpenSansRegular"}}>
                   {item && item.nom}

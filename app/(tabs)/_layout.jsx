@@ -9,12 +9,16 @@ import { Alert, Image, Modal, Platform, StyleSheet, Text, TouchableOpacity, View
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 
-import { API_SERVER, APP_VERSION_IN_STORE, appMainColor } from '../../assets/constants';
+import { API_SERVER, APP_VERSION_IN_STORE, appMainColor, textForNotifications } from '../../assets/constants';
+import { chooseRandomlyFromTextList } from '../../custom-functions/algos';
 import { initDb, loadContacts, loadSelectedProsFromDb } from '../../custom-functions/DatabaseInteraction';
 import { getUserData } from "../../custom-functions/UserData";
 
 
 import * as Contacts from 'expo-contacts';
+
+import * as Notifications from 'expo-notifications';
+
 
 export const AuthContext = createContext({});
 
@@ -27,6 +31,20 @@ const MyTheme = {
     background:'white'
   },
 };
+
+
+// First, set the handler that will cause the notification
+// to show the alert
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldPlaySound: true,
+    shouldSetBadge: true,
+    shouldShowBanner: true,
+    shouldShowList: true,
+  }),
+});
+
+
 
 export default function TabLayout() {
 
@@ -83,6 +101,8 @@ export default function TabLayout() {
   const updateSpeechEventsOccurred = (newState) => {
     setSpeechEventsOccurred(newState);
   };
+
+
 
   const requestAppData = () => {
     fetch(API_SERVER + "/api/public/app-data/", {
@@ -162,25 +182,98 @@ export default function TabLayout() {
     };
 
 
+    // Schedule a notification for 5 seconds from now
+  async function schedulePushNotification() {
+    await Notifications.scheduleNotificationAsync({
+      content: {
+        title: "L'heure du shopping?",
+        body: chooseRandomlyFromTextList(textForNotifications),
+        data: { data: 'goes here' },
+      },
+      trigger: {type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL, seconds: 30, repeats: true},
+    });
+  }
+
+  // Schedule a daily notification at a specific time
+  async function scheduleDailyNotification() {
+    await Notifications.scheduleNotificationAsync({
+      content: {
+        title: "L'heure du shopping?",
+        body: chooseRandomlyFromTextList(textForNotifications),
+      },
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.DAILY,
+        hour: 18,
+        minute: 34, 
+        repeats: true
+      },
+    });
+  }
+
+  // Schedule a weekly notification at a specific time
+  async function scheduleWeeklyNotification() {
+    await Notifications.scheduleNotificationAsync({
+      content: {
+        title: "L'heure du shopping?",
+        body: chooseRandomlyFromTextList(textForNotifications),
+      },
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.WEEKLY,
+        weekday: 7, // 1 to 7, 1 equals sunday & 7 equals saturday
+        hour: 11,
+        minute: 0, 
+        repeats: true
+      },
+    });
+  }
+
+  // Cancel all scheduled notifications
+  async function cancelAllNotifications() {
+    await Notifications.cancelAllScheduledNotificationsAsync();
+  }
+
+
+  async function requestNotificationPermissions() {
+    // Set up Android notification channel (required for Android)
+    if (Platform.OS === 'android') {
+      await Notifications.setNotificationChannelAsync('default', {
+        name: 'default',
+        importance: Notifications.AndroidImportance.MAX,
+        vibrationPattern: [0, 250, 250, 250],
+        lightColor: '#FF231F7C',
+      });
+    }
+    // Request notification permissions (required for both iOS and Android)
+    const { status: existingStatus } = await Notifications.getPermissionsAsync();
+    let finalStatus = existingStatus;
+    
+    if (existingStatus !== 'granted') {
+      const { status } = await Notifications.requestPermissionsAsync();
+      finalStatus = status;
+    }
+    
+    if (finalStatus !== 'granted') {
+      alert('Notification permissions not granted!');
+      return;
+    }
+  }
 
 
 
 
-  /*useEffect(() => {
-    CheckContactsPermission()
-    .then((status) => {
-      if(status == Contacts.PermissionStatus.GRANTED){
-        loadingContactsConfiguration();
-      }else{
-        setIsAskingAutorisationModalVisible(true);
-      }
-    })
-    .catch((error) => {
-      loadingContactsConfiguration();
-    })
 
-    requestAppData();
-  }, []);*/
+
+  useEffect(() => {
+    // Request notification permissions (required for local notifications)
+    requestNotificationPermissions();
+
+    cancelAllNotifications().finally(
+      () => scheduleWeeklyNotification()
+    );
+
+    
+
+  }, []);
 
 
   useEffect(() => {

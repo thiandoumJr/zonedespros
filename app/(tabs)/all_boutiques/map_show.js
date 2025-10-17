@@ -490,7 +490,9 @@ const MapShow = ({}) => {
           body { 
             margin: 0; 
             padding: 0; 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, Arial, sans-serif;
+          }
+          * {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, Arial, sans-serif !important;
           }
           #map { 
             height: 100vh; 

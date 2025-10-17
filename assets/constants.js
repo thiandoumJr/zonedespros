@@ -39,6 +39,12 @@ export const globalImages = [{id: "couture-1", image: require("../assets/images/
   , {id: "default-logo", image: require('../assets/boutique-ouvert.png')}
 ]
 
+export const textForNotifications = [
+      "C'est l'heure du shopping, avec ZoneDesPros!", "Pas besoin de se déplacer pour visiter tes boutiques préférées avec ZoneDesPros",
+      "Habilles-toi chez tes boutiques préférées avec ZoneDesPros", "Avec ZoneDesPros, tes boutiques préférées sont dans ta poche",
+      "Voici les boutiques de tes Pros"
+    ];
+
 export const textSpeeches = {
   allBoutiques: {
     mapShow : ["C'est l'heure du shopping, avec ZoneDesPros!", "Pas besoin de se déplacer pour visiter une boutique avec ZoneDesPros",

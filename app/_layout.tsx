@@ -9,6 +9,9 @@ import { useEffect } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { appMainColor } from '../assets/constants';
 
+
+
+
 export const unstable_settings = {
   anchor: '(tabs)',
 };
@@ -21,6 +24,8 @@ SplashScreen.setOptions({
 });
 
 SplashScreen.preventAutoHideAsync();
+
+
 
 export default function RootLayout() {
   const [loaded] = useFonts({
