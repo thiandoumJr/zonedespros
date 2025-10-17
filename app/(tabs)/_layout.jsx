@@ -390,14 +390,14 @@ export default function TabLayout() {
                     <View style={{flexDirection: "row", justifyContent: "space-between", alignItems: "center"}}>
                       <View style={{flexDirection: "row", alignItems: "center"}}>
                         <Ionicons name='people-circle-outline' color={appMainColor} size={40} />
-                        <Text style={{fontSize:18, fontWeight: "bold",}}>
+                        <Text style={{fontSize:17, fontFamily: "OpenSansBold"}}>
                           {" Sélectionnes tes Contacts Pros"}
                         </Text>
                       </View>
                       
                       <TouchableOpacity onPress={() => {
                         setIsAskingAutorisationModalVisible(false);
-                      }} style={{justifyContent: "center", alignItems: "center", padding: 10}}>
+                      }} style={{justifyContent: "center", alignItems: "center", padding: 5}}>
                           <Ionicons name='close-outline' color='red' size={40} />
                       </TouchableOpacity>
                     </View>
@@ -407,7 +407,7 @@ export default function TabLayout() {
                         source={require("../../assets/images/shop-open.png")}
                         resizeMode="contain"
                       />
-                      <Text style={{marginTop:10, fontSize:18, textAlign: "center"}}>
+                      <Text style={{marginTop:10, fontSize:18, textAlign: "center", fontFamily: "OpenSansRegular"}}>
                           Pour te permettre de sélectionner tes Contacts Pros et visiter leurs boutiques ou ateliers, ZoneDesPros a besoin de te lister tes contacts. Donnes-lui l’autorisation.
                           {"\n\n"}<Text style={{fontSize: 15, color: "gray"}}>Vos contacts ne sont pas stockés dans nos serveurs.</Text>
                       </Text>
@@ -419,7 +419,7 @@ export default function TabLayout() {
                           }}
                           style={{...styles.btn, backgroundColor: appMainColor}}
                       >
-                        <Text style={styles.btnText}>
+                        <Text style={{...styles.btnText, fontFamily: "OpenSansRegular"}}>
                           Autoriser à me lister
                         </Text>
                       </TouchableOpacity>
@@ -429,7 +429,7 @@ export default function TabLayout() {
                           }}
                           style={{padding: 2}}
                       >
-                        <Text style={{fontSize: 16, textDecorationLine: 'underline', color: 'gray'}}>
+                        <Text style={{fontSize: 16, textDecorationLine: 'underline', color: 'gray', fontFamily: "OpenSansRegular"}}>
                           Ne pas autoriser
                         </Text>
                       </TouchableOpacity>
@@ -464,7 +464,7 @@ export default function TabLayout() {
                       <View style={{flexDirection: "row", alignItems: "center"}}>
                         {(Platform.OS == 'android') && <Ionicons name='logo-google-playstore' color='green' size={30} />}
                         {(Platform.OS == 'ios') && <Ionicons name='logo-apple-appstore' color='green' size={30} />}
-                        <Text style={{fontSize:20, fontWeight: "bold",}}>
+                        <Text style={{fontSize: 17, fontFamily: "OpenSansBold"}}>
                           {" Une nouvelle mise à jour"}
                         </Text>
                       </View>
@@ -481,7 +481,7 @@ export default function TabLayout() {
                       </TouchableOpacity>
                     </View>
                   
-                    <Text style={{marginTop:10, fontSize:18}}>
+                    <Text style={{marginTop:10, fontSize:18, fontFamily: "OpenSansRegular"}}>
                       Une nouvelle version de ZoneDesPros est disponible. Lances la mise à jour!
                     </Text>
                     <View style={{flexDirection: "row", justifyContent: "center"}}>
@@ -499,7 +499,7 @@ export default function TabLayout() {
                           }}
                           style={{...styles.btn, backgroundColor: appMainColor}}
                       >
-                        <Text style={styles.btnText}>
+                        <Text style={{...styles.btnText, fontFamily: "OpenSansRegular"}}>
                           Télécharger
                         </Text>
                       </TouchableOpacity>
