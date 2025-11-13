@@ -2,7 +2,7 @@
   "expo": {
     "name": "zonedespros",
     "slug": "zonedespros",
-    "version": "3.0.0",
+    "version": "3.0.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "zonedespros",
@@ -19,8 +19,8 @@
       },
       "supportsTablet": true,
       "bundleIdentifier": "com.zonedespros",
-      "buildNumber": "22", //automatic
-      "runtimeVersion": "3.0.0"
+      "buildNumber": "22",
+      "runtimeVersion": "3.0.1"
     },
     "android": {
       "config": {
@@ -30,16 +30,12 @@
       },
       "permissions": [
         "ACCESS_COARSE_LOCATION",
-        "ACCESS_FINE_LOCATION",
-        "android.permission.READ_CONTACTS",
-        "android.permission.WRITE_CONTACTS",
-        "android.permission.ACCESS_COARSE_LOCATION",
-        "android.permission.ACCESS_FINE_LOCATION"
+        "ACCESS_FINE_LOCATION"
       ],
       "googleServicesFile": "./google-services.json",
       "package": "com.zonedespros",
-      "versionCode": 23, //automatic
-      "runtimeVersion": "3.0.0",
+      "versionCode": 23,
+      "runtimeVersion": "3.0.1",
       "adaptiveIcon": {
         "backgroundColor": "#F1F1FB",
         "foregroundImage": "./assets/adaptive-icon.png"
@@ -57,7 +53,7 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/splash.png",
+          "image": "./assets/icon-512x512.png",
           "imageWidth": 200,
           "resizeMode": "contain",
           "backgroundColor": "#F1F1FB",
@@ -88,13 +84,6 @@
           "defaultChannel": "default",
           "enableBackgroundRemoteNotifications": true
         }
-      ],
-      [
-        "expo-video",
-        {
-          "supportsBackgroundPlayback": true,
-          "supportsPictureInPicture": true
-        }
       ]
     ],
     "experiments": {
@@ -106,6 +95,9 @@
       "eas": {
         "projectId": "434b5809-2b0e-4e09-89ed-c3b2926ed7fb"
       }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/434b5809-2b0e-4e09-89ed-c3b2926ed7fb"
     }
   }
 }

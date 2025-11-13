@@ -78,9 +78,26 @@ export default function TabLayout() {
     setContacts(newState);
   };
 
+
+  const [hasTriedToLoadContacts, setHasTriedToLoadContacts] = useState(false);
+  const updateHasTriedToLoadContacts = (newState) => {
+    setHasTriedToLoadContacts(newState);
+  };
+
   const [filteredContacts, setFilteredContacts] = useState([]);
   const updateFilteredContacts = (newState) => {
     setFilteredContacts(newState);
+  };
+
+
+  const [hasTriedToLoadPros, setHasTriedToLoadPros] = useState(false);
+  const updateHasTriedToLoadPros = (newState) => {
+    setHasTriedToLoadPros(newState);
+  };
+
+  const [hasFilteredPros, setHasFilteredPros] = useState(false);
+  const updateHasFilteredPros = (newState) => {
+    setHasFilteredPros(newState);
   };
 
 
@@ -92,6 +109,12 @@ export default function TabLayout() {
   const [isProsContactsSelectionModalVisible, setIsProsContactsSelectionModalVisible] = useState(false);
   const updateProsContactsSelectionModalVisible = (newState) => {
     setIsProsContactsSelectionModalVisible(newState);
+  };
+
+
+  const [hasRedirectedToMap, setHasRedirectedToMap] = useState(false);
+  const updateHasRedirectedToMap = (newState) => {
+    setHasRedirectedToMap(newState);
   };
 
   const [speechEventsOccurred, setSpeechEventsOccurred] = useState ({
@@ -159,6 +182,7 @@ export default function TabLayout() {
               const { status } = await Contacts.requestPermissionsAsync();
               if (status === 'granted') {
                   setIsAskingAutorisationModalVisible(false);
+                  setHasTriedToLoadContacts(true);
 
                   loadContacts().then((lc) => {
                       //console.log(lc);
@@ -169,12 +193,14 @@ export default function TabLayout() {
                       initDb(); // Initialize database table
 
                       setSelectedPros(loadSelectedProsFromDb()); // Load existing pros on startup
+                      setHasTriedToLoadPros(true);
                   })
                   .catch((error) => Alert.alert('Contacts Inaccessibles', "Pour sélectionner tes Contacts Pros, vas dans paramétres ou réglages de ton téléphone pour donner les permissions d'accéder à tes contacts.\n\nVos contacts ne sont pas stockés dans nos serveurs."));
   
               } else {
                   Alert.alert('Contacts Inaccessibles', "Pour sélectionner tes Contacts Pros, vas dans paramétres ou réglages de ton téléphone pour donner les permissions d'accéder à tes contacts.\n\nVos contacts ne sont pas stockés dans nos serveurs.");
                   setIsLoadingMyProScreen(false);
+                  setHasTriedToLoadContacts(true);
               }
   
               //setIsLoading2(false);
@@ -319,9 +345,14 @@ export default function TabLayout() {
 
   return (
     <AuthContext.Provider value={{userData, setUserData, updateUserData, selectedPros, setSelectedPros, updateSelectedPros
-      , contacts, setContacts, updateContacts, filteredContacts, setFilteredContacts, updateFilteredContacts
+      , contacts, setContacts, updateContacts
+      , hasTriedToLoadContacts, setHasTriedToLoadContacts, updateHasTriedToLoadContacts
+      , filteredContacts, setFilteredContacts, updateFilteredContacts
+      , hasTriedToLoadPros, setHasTriedToLoadPros, updateHasTriedToLoadPros
+      , hasFilteredPros, setHasFilteredPros, updateHasFilteredPros
       , hasSearchedProsOnZDP, setHasSearchedProsOnZDP, updateHasSearchedProsOnZDP
       , isProsContactsSelectionModalVisible, setIsProsContactsSelectionModalVisible, updateProsContactsSelectionModalVisible
+      , hasRedirectedToMap, setHasRedirectedToMap, updateHasRedirectedToMap
       , speechEventsOccurred, setSpeechEventsOccurred, updateSpeechEventsOccurred
       , isLoadingMyProScreen, setIsLoadingMyProScreen
       , preferredBoutiques, setPreferredBoutiques, appData, setAppData}}>

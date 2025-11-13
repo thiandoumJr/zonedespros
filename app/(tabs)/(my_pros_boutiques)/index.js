@@ -20,13 +20,18 @@ import Diapo from "../../../components/other/Diapo";
 import ProsContactsSelection from "../../../components/other/ProsContactsSelection";
 import { chooseRandomlyFromTextList } from '../../../custom-functions/algos';
 import { AuthContext } from "../_layout";
+import { router } from 'expo-router';
 
 const MyPros = ({}) => {
-  const {selectedPros, setSelectedPros, updateSelectedPros, contacts, setContacts, updateContacts, 
+  const {selectedPros, setSelectedPros, updateSelectedPros, contacts, setContacts, updateContacts,
+    hasTriedToLoadContacts, setHasTriedToLoadContacts, updateHasTriedToLoadContacts, 
     userData, setUserData, preferredBoutiques, setPreferredBoutiques, appData, setAppData,
+    hasTriedToLoadPros, setHasTriedToLoadPros, updateHasTriedToLoadPros,
+    hasFilteredPros, setHasFilteredPros, updateHasFilteredPros,
     hasSearchedProsOnZDP, setHasSearchedProsOnZDP, updateHasSearchedProsOnZDP,
     isProsContactsSelectionModalVisible, setIsProsContactsSelectionModalVisible, updateProsContactsSelectionModalVisible,
     isLoadingMyProScreen, setIsLoadingMyProScreen,
+    hasRedirectedToMap, setHasRedirectedToMap, updateHasRedirectedToMap,
     speechEventsOccurred, setSpeechEventsOccurred, updateSpeechEventsOccurred
   } = useContext(AuthContext);
 
@@ -101,6 +106,18 @@ const MyPros = ({}) => {
       }
   }, [data]);
 
+
+  useEffect(() => {
+      if((hasTriedToLoadContacts && ((selectedPros && selectedPros.length == 0) && (hasTriedToLoadPros)) && (!hasRedirectedToMap))
+          || 
+        (hasTriedToLoadContacts && hasTriedToLoadPros && hasFilteredPros && 
+          hasSearchedProsOnZDP && (data && data.boutiques && data.boutiques.content && (data.boutiques.content.length == 0)) && (!hasRedirectedToMap)))
+      {
+          console.log("redirectiooooooooooonnnnnnnnnnnnnnnnnn to map");
+          setHasRedirectedToMap(true);
+          router.navigate("/(tabs)/all_boutiques/map_show");
+      }
+  }, [hasSearchedProsOnZDP, data, hasRedirectedToMap, contacts, selectedPros, hasTriedToLoadContacts, hasTriedToLoadPros, hasFilteredPros]);
 
 
   useEffect(() => {
@@ -251,6 +268,9 @@ const MyPros = ({}) => {
 
             return [...cont];
         });
+
+        setHasFilteredPros(true);
+
     };
 
 
