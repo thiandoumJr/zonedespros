@@ -180,7 +180,7 @@ export default function TabLayout() {
           (async () => {
               
               const { status } = await Contacts.requestPermissionsAsync();
-              if (status === 'granted') {
+              if (status == Contacts.PermissionStatus.GRANTED) {
                   setIsAskingAutorisationModalVisible(false);
                   setHasTriedToLoadContacts(true);
 
@@ -195,7 +195,9 @@ export default function TabLayout() {
                       setSelectedPros(loadSelectedProsFromDb()); // Load existing pros on startup
                       setHasTriedToLoadPros(true);
                   })
-                  .catch((error) => Alert.alert('Contacts Inaccessibles', "Pour sélectionner tes Contacts Pros, vas dans paramétres ou réglages de ton téléphone pour donner les permissions d'accéder à tes contacts.\n\nVos contacts ne sont pas stockés dans nos serveurs."));
+                  .catch((error) => {
+                      Alert.alert('Contacts Inaccessibles', "Pour sélectionner tes Contacts Pros, vas dans paramétres ou réglages de ton téléphone pour donner les permissions d'accéder à tes contacts.\n\nVos contacts ne sont pas stockés dans nos serveurs.")
+                    });
   
               } else {
                   Alert.alert('Contacts Inaccessibles', "Pour sélectionner tes Contacts Pros, vas dans paramétres ou réglages de ton téléphone pour donner les permissions d'accéder à tes contacts.\n\nVos contacts ne sont pas stockés dans nos serveurs.");

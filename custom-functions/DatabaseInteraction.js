@@ -8,12 +8,9 @@ export const initDb = () => {
         db.withTransactionSync(() => {
             db.runSync(
                 'CREATE TABLE IF NOT EXISTS pros (id INTEGER PRIMARY KEY AUTOINCREMENT, contactId TEXT UNIQUE, displayName TEXT, phoneNumber TEXT);',
-                [],
-                () => console.log('Pros table created successfully or already exists.'),
-                (_, error) => console.error('Error creating pros table:', error)
+                []
             );
         });
-       
     };
 
 export const loadSelectedProsFromDb = () => {

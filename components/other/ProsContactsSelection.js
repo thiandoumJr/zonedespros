@@ -63,7 +63,7 @@ export const ProsContactsSelection = ({}) => {
     const loadingContactsConfiguration = () => {
         (async () => {
             const { status } = await Contacts.requestPermissionsAsync();
-            if (status === 'granted') {
+            if (status == Contacts.PermissionStatus.GRANTED) {
                 loadContacts().then((lc) => {
                     //console.log(lc);
 

@@ -19,7 +19,7 @@
       },
       "supportsTablet": true,
       "bundleIdentifier": "com.zonedespros",
-      "buildNumber": "22",
+      "buildNumber": "26", //automatically incremented on stores and not locally
       "runtimeVersion": "3.0.1"
     },
     "android": {
@@ -34,7 +34,7 @@
       ],
       "googleServicesFile": "./google-services.json",
       "package": "com.zonedespros",
-      "versionCode": 23,
+      "versionCode": 27, //automatically incremented on stores and not locally
       "runtimeVersion": "3.0.1",
       "adaptiveIcon": {
         "backgroundColor": "#F1F1FB",
